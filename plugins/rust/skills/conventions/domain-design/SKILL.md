@@ -17,6 +17,8 @@ Owns how values, newtypes, entities, enums and state transitions are modelled, a
 
 ## Entities
 
+- Model each thing the product is about as one type. The stages of its life, such as draft, open and closed, are its [state](#state), never separate types.
+- Give it that type even when another system stores it, such as an issue on GitHub, so the domain can read it back and not only create it.
 - Type an entity's ID by the entity. A UUID assigned before the store sees the entity is `newtype_uuid::TypedUuid<Self>`: the entity implements `TypedUuidKind`, and the ID parses with `FromStr` and converts through `GenericUuid`. A number the store assigns is one generic `Id<T>`: a `u64` plus `PhantomData<fn() -> T>`, with `Debug`, `Clone`, `Copy`, `PartialEq`, `Eq` and `Hash` implemented by hand, since derive would bound `T`.
 - Give an entity private fields and an `id()` getter, and compare entities by identity, `a.id() == b.id()`, without implementing `PartialEq`.
 - An adapter rebuilds an entity through `Type::restore(..) -> Result<Self, XError>`, which calls the live operations to run their checks (a launch's `restore` binds its stored session through `bind`). An entity with no invariant returns `Self`. `restore` takes values positionally up to clippy's `too_many_arguments` limit of 7, and beyond that one input struct named by the [type names rule](../naming/SKILL.md#type-names), such as `session::Saved`.
