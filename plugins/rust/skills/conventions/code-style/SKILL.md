@@ -1,6 +1,8 @@
 ---
 name: code-style
 description: "Use when writing, editing or reviewing any Rust code: formatting, comments, doc comments, lint attributes such as #[allow], or the lint policy in Cargo.toml or clippy.toml."
+metadata:
+  always-on: true
 ---
 
 # Rust style
