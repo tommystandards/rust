@@ -1,6 +1,8 @@
 ---
 name: domain-design
 description: Use when writing, changing or reviewing any Rust function, method, struct, enum, trait or impl block, including small helpers, or deciding how to model a value or which type owns a behaviour.
+metadata:
+  always-on: true
 ---
 
 # Rust domain design
