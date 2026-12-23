@@ -116,26 +116,10 @@ impl RustText<'_> {
     /// file.
     fn syntax(&self) -> syn::Result<syn::File> {
         let text = self.0.strip_prefix('\u{feff}').unwrap_or(self.0);
-        let text = match text.strip_prefix("#!") {
-            // A shebang line, left empty so the lines after it keep their numbers.
-            Some(rest) if !RustText(rest).is_inner_attribute() => {
-                text.find('\n').map_or("", |end| &text[end..])
-            }
-            _ => text,
-        };
+        // The shebang goes and its line stays, so the lines after it keep their numbers.
+        let text = &text[ra_ap_rustc_lexer::strip_shebang(text).unwrap_or(0)..];
         let tokens: TokenStream = text.parse()?;
         syn::parse2(tokens.without_visible_impls())
-    }
-
-    /// Whether the text after a leading `#!` goes on to an inner attribute's `[`, past any
-    /// whitespace and comments, rather than being a shebang line.
-    fn is_inner_attribute(&self) -> bool {
-        self.0.parse::<TokenStream>().is_ok_and(|tokens| {
-            matches!(
-                tokens.into_iter().next(),
-                Some(TokenTree::Group(group)) if group.delimiter() == Delimiter::Bracket
-            )
-        })
     }
 }
 
