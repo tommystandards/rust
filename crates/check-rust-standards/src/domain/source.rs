@@ -106,6 +106,7 @@ impl Source {
 }
 
 /// The text of a Rust file.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 struct RustText<'a>(&'a str);
 
 impl RustText<'_> {
