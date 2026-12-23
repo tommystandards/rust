@@ -14,9 +14,10 @@ easy-ext = "1"
 globset = "0.4"
 ignore = "0.4"
 proc-macro2 = { version = "1", features = ["span-locations"] }
+ra-ap-rustc_lexer = "0.192.0"
 semver = "1"
 serde = { version = "1", features = ["derive"] }
-syn = { version = "2", features = ["full", "visit"] }
+syn = { version = "3", features = ["full", "visit"] }
 thiserror = "2"
 toml = { version = "1", default-features = false, features = ["parse", "serde", "std"] }
 
