@@ -9,33 +9,39 @@ Owns what a design for Rust code must decide.
 
 `design:levels` says which work needs a design and `design:approach` how much of this list each level answers. Answer each decision in the design, not the requirements, following the linked convention, or say why it doesn't apply.
 
-Answer in Rust what belongs in the key code `design:approach` names: the module tree, and the types, port traits, signatures and error enums the rest of the change depends on, with `…` for a body the build fills in. Answer the rest in a line each.
+Answer in Rust what belongs in the key code `design:approach` names: the module tree, and the types, port traits, signatures and error enums the rest of the change depends on, with `…` for a body the build fills in. Answer the rest in as few words as each item allows.
 
 ```text
 src/
-  domain/report.rs        # changed: Report, and ReportName with its length rule
-  domain/report/ports.rs  # changed: ReportStore gains rename
-  sqlite.rs               # changed: renames the row, 0 rows is NotFound
+  domain/report.rs  # changed: Report::rename, and ReportName with its length rule
+  cli.rs            # changed: the `rename` command
 ```
 
 ```rust
 /// 1 to 80 characters.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub(crate) struct ReportName(String);
 
 impl ReportName {
     pub(crate) fn parse(text: &str) -> Result<Self, ReportNameError> { … }
 }
 
-pub(crate) trait ReportStore {
-    fn rename(&self, id: TypedUuid<Report>, name: &ReportName) -> Result<(), RenameError>;
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum ReportNameError {
+    #[error("a report name can't be empty")]
+    Empty,
+    #[error("a report name has at most 80 characters, not {0}")]
+    TooLong(usize),
+}
+
+impl Report {
+    pub(crate) fn rename(&mut self, name: ReportName) -> Result<(), RenameError> { … }
 }
 
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum RenameError {
-    #[error("no report has this ID")]
-    NotFound,
-    #[error("the report store is unavailable")]
-    Unavailable(#[source] Box<dyn std::error::Error + Send + Sync>),
+    #[error("a published report keeps its name")]
+    Published,
 }
 ```
 
