@@ -180,14 +180,6 @@ wheels = [
 ]
 
 [[package]]
-name = "marketplace"
-version = "0.1.0"
-source = { git = "https://github.com/tommystandards/marketplace.git?rev=d3becc2236e4ceecb89ba12da438e6fd31033b75#d3becc2236e4ceecb89ba12da438e6fd31033b75" }
-dependencies = [
-    { name = "pydantic" },
-]
-
-[[package]]
 name = "mypy"
 version = "2.5.0"
 source = { registry = "https://pypi.org/simple" }
@@ -484,7 +476,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "tjentic-plugin-template", git = "https://github.com/tommystandards/plugin-template.git?rev=e66988d419112eba6a657a8f7434f9cbddcb0dbe" }]
+requires-dist = [{ name = "tjentic-plugin-template", git = "https://github.com/tommystandards/plugin-template.git?rev=30cec4b0ae08b6db6479ccfd80c402e1254bf0db" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -497,10 +489,10 @@ dev = [
 [[package]]
 name = "tjentic-plugin-template"
 version = "0.0.0.dev0"
-source = { git = "https://github.com/tommystandards/plugin-template.git?rev=e66988d419112eba6a657a8f7434f9cbddcb0dbe#e66988d419112eba6a657a8f7434f9cbddcb0dbe" }
+source = { git = "https://github.com/tommystandards/plugin-template.git?rev=30cec4b0ae08b6db6479ccfd80c402e1254bf0db#30cec4b0ae08b6db6479ccfd80c402e1254bf0db" }
 dependencies = [
     { name = "filelock" },
-    { name = "marketplace" },
+    { name = "pydantic" },
     { name = "pyyaml" },
     { name = "ruamel-yaml" },
     { name = "tomlkit" },

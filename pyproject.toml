@@ -23,7 +23,7 @@ dev = [
 
 [tool.uv.sources]
 # Renovate moves a git pin declared here, but skips one written as a direct reference in dependencies.
-tjentic-plugin-template = { git = "https://github.com/tommystandards/plugin-template.git", rev = "e66988d419112eba6a657a8f7434f9cbddcb0dbe" }
+tjentic-plugin-template = { git = "https://github.com/tommystandards/plugin-template.git", rev = "30cec4b0ae08b6db6479ccfd80c402e1254bf0db" }
 
 [tool.ruff.lint]
 preview = true
