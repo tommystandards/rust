@@ -44,7 +44,7 @@ The learner's projects follow these conventions. Teach to them rather than to th
 - [Error handling](../../plugins/rust/skills/conventions/error-handling/SKILL.md) for `Result`, `?`, `thiserror`, where `anyhow` appears and when a panic is acceptable.
 - [Domain design](../../plugins/rust/skills/conventions/domain-design/SKILL.md) for newtypes that enforce an invariant.
 - [Naming](../../plugins/rust/skills/conventions/naming/SKILL.md) for type, function and module names.
-- [Code style](../../plugins/rust/skills/conventions/code-style/SKILL.md) for formatting, comments and lints.
+- [Code style](../../plugins/rust/skills/conventions/code-style/SKILL.md) for formatting, idioms, comments and lints.
 - [Testing](../../plugins/rust/skills/conventions/testing/SKILL.md) for where tests live.
 
 ## Common misconceptions

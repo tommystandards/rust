@@ -11,17 +11,17 @@ skill loads the whole rule. Use the skills relevant to the change.
 
 | Skill | What it covers |
 | --- | --- |
-| [`rust:code-style`](plugins/rust/skills/conventions/code-style/SKILL.md) | Formatting, comments, documentation and Clippy policy |
+| [`rust:code-style`](plugins/rust/skills/conventions/code-style/SKILL.md) | Formatting, idioms, comments, documentation and Clippy policy |
 | [`rust:code-excerpts`](plugins/rust/skills/conventions/code-excerpts/SKILL.md) | Quoting Rust source in reviews and explanations |
 | [`rust:dependency-selection`](plugins/rust/skills/conventions/dependency-selection/SKILL.md) | When to take a dependency and using what it provides |
 | [`rust:design-checklist`](plugins/rust/skills/conventions/design-checklist/SKILL.md) | What a Rust design must decide: crates, modules, domain types, ports, error enums, crates compared and tests |
-| [`rust:domain-design`](plugins/rust/skills/conventions/domain-design/SKILL.md) | Values, entities and their restore, state transitions and traits |
+| [`rust:domain-design`](plugins/rust/skills/conventions/domain-design/SKILL.md) | Domain values, entities and their restore, state transitions and which type owns a behaviour |
 | [`rust:error-handling`](plugins/rust/skills/conventions/error-handling/SKILL.md) | Operation errors, propagation and panics |
 | [`rust:extension-traits`](plugins/rust/skills/conventions/extension-traits/SKILL.md) | Writing `<Type>Ext` traits with `easy-ext`'s `#[ext]`: naming, receivers, visibility and scope |
 | [`rust:naming`](plugins/rust/skills/conventions/naming/SKILL.md) | Type, function, method and module names |
 | [`rust:persistence`](plugins/rust/skills/conventions/persistence/SKILL.md) | Transactions, migrations, storage errors and real-engine tests |
-| [`rust:project-layout`](plugins/rust/skills/conventions/project-layout/SKILL.md) | Crates, modules, visibility and wiring |
-| [`rust:testing`](plugins/rust/skills/conventions/testing/SKILL.md) | Unit and integration test layout |
+| [`rust:project-layout`](plugins/rust/skills/conventions/project-layout/SKILL.md) | Crates, modules, visibility, port traits and wiring |
+| [`rust:testing`](plugins/rust/skills/conventions/testing/SKILL.md) | Unit and integration test layout, and fakes |
 | [`rust:toolchain`](plugins/rust/skills/conventions/toolchain/SKILL.md) | Rust edition, toolchain selection, lints and CI |
 
 ### Framework plugins
