@@ -9,6 +9,42 @@ Owns what a design for Rust code must decide.
 
 `design:levels` says which work needs a design and `design:approach` how much of this list each level answers. Answer each decision in the design, not the requirements, following the linked convention, or say why it doesn't apply.
 
+Answer in Rust what belongs in the key code `design:approach` names: the module tree, and the types, port traits, signatures and error enums the rest of the change depends on, with `…` for a body the build fills in. Answer the rest in as few words as each item allows.
+
+```text
+src/
+  domain/report.rs  # changed: Report::rename, and Name with its length rule
+  cli.rs            # changed: the `rename` command
+```
+
+```rust
+/// 1 to 80 characters.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub(crate) struct Name(String);
+
+impl Name {
+    pub(crate) fn parse(text: &str) -> Result<Self, NameError> { … }
+}
+
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum NameError {
+    #[error("a report name can't be empty")]
+    Empty,
+    #[error("a report name has at most 80 characters, not {0}")]
+    TooLong(usize),
+}
+
+impl Report {
+    pub(crate) fn rename(&mut self, name: Name) -> Result<(), RenameError> { … }
+}
+
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum RenameError {
+    #[error("a published report keeps its name")]
+    Published,
+}
+```
+
 ## Structure
 
 - **Crates.** One package, or a workspace for a concrete reason (compile parallelism, isolating a heavy dependency, a second binary, publishing), split by subsystem. [Project layout](../project-layout/SKILL.md)
@@ -48,4 +84,4 @@ Owns what a design for Rust code must decide.
 
 ## Check
 
-Check that each decision is answered or marked not applicable, following its linked convention.
+Check that each decision is answered or marked not applicable, following its linked convention, and that the key code answers in Rust those the build must get right.
