@@ -1,6 +1,6 @@
 ---
 name: code-style
-description: "Use when writing, editing or reviewing any Rust code: a string or constant for a fixed value such as 'GET', generics or dyn, formatting, comments, doc comments, lint attributes such as #[allow], or lint policy in Cargo.toml or clippy.toml."
+description: "Use when writing, changing or reviewing any Rust function, type, constant or other code, including small helpers: a value with fixed choices such as an HTTP method or sort order, generics, dyn, formatting, comments, #[allow], or lints in Cargo.toml."
 metadata:
   always-on: true
 ---
