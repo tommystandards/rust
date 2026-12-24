@@ -476,7 +476,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "tjentic-plugin-template", git = "https://github.com/tommystandards/plugin-template.git?rev=30cec4b0ae08b6db6479ccfd80c402e1254bf0db" }]
+requires-dist = [{ name = "tjentic-plugin-template", git = "https://github.com/tommystandards/plugin-template.git?rev=c6dcac50307b9d7039e4c7025ff908caf1482458" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -488,8 +488,8 @@ dev = [
 
 [[package]]
 name = "tjentic-plugin-template"
-version = "0.0.0.dev0"
-source = { git = "https://github.com/tommystandards/plugin-template.git?rev=30cec4b0ae08b6db6479ccfd80c402e1254bf0db#30cec4b0ae08b6db6479ccfd80c402e1254bf0db" }
+version = "0.0.0.dev0+tommystandards"
+source = { git = "https://github.com/tommystandards/plugin-template.git?rev=c6dcac50307b9d7039e4c7025ff908caf1482458#c6dcac50307b9d7039e4c7025ff908caf1482458" }
 dependencies = [
     { name = "filelock" },
     { name = "pydantic" },
