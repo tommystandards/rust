@@ -4,7 +4,7 @@ version = "0.0.0.dev0"
 description = "Rust engineering standards and a project generator"
 requires-python = ">=3.14"
 readme = "README.md"
-dependencies = ["tjentic-plugin-template @ git+https://github.com/tommystandards/plugin-template.git@e66988d419112eba6a657a8f7434f9cbddcb0dbe"]
+dependencies = ["tjentic-plugin-template"]
 
 [project.scripts]
 new-rust-project = "rust_standards.scaffold:main"
@@ -20,6 +20,10 @@ dev = [
     "pytest-socket>=0.7.0",
     "ruff>=0.17.4",
 ]
+
+[tool.uv.sources]
+# Renovate moves a git pin declared here, but skips one written as a direct reference in dependencies.
+tjentic-plugin-template = { git = "https://github.com/tommystandards/plugin-template.git", rev = "e66988d419112eba6a657a8f7434f9cbddcb0dbe" }
 
 [tool.ruff.lint]
 preview = true
