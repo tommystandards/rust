@@ -13,21 +13,21 @@ Answer in Rust what belongs in the key code `design:approach` names: the module 
 
 ```text
 src/
-  domain/report.rs  # changed: Report::rename, and ReportName with its length rule
+  domain/report.rs  # changed: Report::rename, and Name with its length rule
   cli.rs            # changed: the `rename` command
 ```
 
 ```rust
 /// 1 to 80 characters.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub(crate) struct ReportName(String);
+pub(crate) struct Name(String);
 
-impl ReportName {
-    pub(crate) fn parse(text: &str) -> Result<Self, ReportNameError> { … }
+impl Name {
+    pub(crate) fn parse(text: &str) -> Result<Self, NameError> { … }
 }
 
 #[derive(Debug, thiserror::Error)]
-pub(crate) enum ReportNameError {
+pub(crate) enum NameError {
     #[error("a report name can't be empty")]
     Empty,
     #[error("a report name has at most 80 characters, not {0}")]
@@ -35,7 +35,7 @@ pub(crate) enum ReportNameError {
 }
 
 impl Report {
-    pub(crate) fn rename(&mut self, name: ReportName) -> Result<(), RenameError> { … }
+    pub(crate) fn rename(&mut self, name: Name) -> Result<(), RenameError> { … }
 }
 
 #[derive(Debug, thiserror::Error)]
