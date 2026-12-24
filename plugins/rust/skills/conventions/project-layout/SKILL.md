@@ -1,6 +1,6 @@
 ---
 name: project-layout
-description: Use when adding, removing, renaming, moving, splitting or merging a Rust file, module, crate or workspace member, changing pub visibility or mod declarations, adding a trait for an I/O boundary, or deciding where dependencies are wired.
+description: Use when adding, moving, renaming, splitting or removing a Rust file, module or crate, changing pub or mod, writing, changing or reviewing a trait for I/O, mocking or several implementations, reading the clock or environment, or wiring dependencies.
 ---
 
 # Rust project layout
