@@ -23,12 +23,12 @@ Owns what a design for Rust code must decide.
 - **Entities.** For each entity: its typed ID (`TypedUuid<Self>` when assigned before the store sees it, `Id<T>` when the store assigns it) and the private fields its getters expose. [Domain design](../domain-design/SKILL.md#entities)
 - **Aggregates.** The root, the children it owns by value and the aggregates it holds by ID; every change that can break an invariant is a method on the root. [Domain design](../domain-design/SKILL.md#aggregates)
 - **State.** For each lifecycle: the variants with their data, and the transitions as methods returning a result. [Domain design](../domain-design/SKILL.md#state)
-- **Behaviour.** The type that owns each operation, by domain design's receiver order: a crate-owned type, a domain newtype, an extension trait; and which operations have no single receiver and stay free functions. [Domain design](../domain-design/SKILL.md#shared-behaviour); [extension traits](../extension-traits/SKILL.md)
+- **Behaviour.** The type that owns each operation, by domain design's receiver order: a crate-owned type, a domain newtype, an extension trait; and which operations have no single receiver and stay free functions. [Domain design](../domain-design/SKILL.md#behaviour); [extension traits](../extension-traits/SKILL.md)
 - **Events.** The state changes another module or a published contract reacts to, who reacts, and which raise no event. [Domain design](../domain-design/SKILL.md#domain-events)
 
 ## Boundaries
 
-- **Ports.** Each port trait with the external boundary or several real implementations it stands for; whether any exists only to be mocked; which values (such as the current time) are read at the entry point and passed in. [Domain design](../domain-design/SKILL.md#shared-behaviour)
+- **Ports.** Each port trait with the external boundary or several real implementations it stands for; whether any exists only to be mocked; which values (such as the current time) are read at the entry point and passed in. [Project layout](../project-layout/SKILL.md)
 - **Wire and row types.** For each adapter, the wire or row types it owns and how they convert to domain types at the edge; whether any domain type derives serde traits. [Project layout](../project-layout/SKILL.md); [dependency selection](../dependency-selection/SKILL.md)
 - **Storage.** When storing data: the selected persistence plugin, the operation owning each transaction, how storage failures map to not found, conflict and unavailable, the migration that applies, and how an entity is restored. [Persistence](../persistence/SKILL.md); [domain design](../domain-design/SKILL.md#entities)
 

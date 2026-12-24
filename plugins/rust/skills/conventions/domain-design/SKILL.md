@@ -1,13 +1,13 @@
 ---
 name: domain-design
-description: Use when writing, changing or reviewing any Rust function, method, struct, enum, trait or impl block, including small helpers, or deciding how to model a value or which type owns a behaviour.
+description: Use when writing, changing or reviewing any Rust function, method, struct, enum or impl block, including small helpers, or deciding how to model a domain value or which type owns a behaviour.
 metadata:
   always-on: true
 ---
 
 # Rust domain design
 
-Owns how values, newtypes, entities, enums and state transitions are modelled, and how traits carry shared behaviour.
+Owns how the domain's values, entities, aggregates, state and events are modelled, and which type owns a behaviour.
 
 ## Values
 
@@ -40,9 +40,8 @@ pub(crate) fn restore(id: LaunchId, …, session: Option<Handle>) -> Result<Self
 
 - Model lifecycle state as a data-carrying enum field whose variants hold only their own data. Write transitions as `&mut self -> Result<(), XError>` methods that match the current variant. Use typestate only for builders and protocols driven within one scope.
 
-## Shared behaviour
+## Behaviour
 
-- Accept a capability through generics (`impl Trait`, `<T: Trait>`), and `dyn Trait` only for a mixed collection or to erase a type at a boundary. Share behaviour through small traits with default methods.
 - Make a function centred on one value a method, on the first receiver that fits:
   1. A type the crate owns (`State`, `Answer`): an inherent method (`state.check(…)`).
   2. A foreign value with a domain meaning (a path that is the publication record, a string that is a commit): a domain newtype wrapping the value and owning that meaning (`publication.revision()`, `Commit::parse(text)`), not the foreign type itself.
@@ -56,8 +55,6 @@ pub(crate) struct Publication { path: PathBuf }                                 
 impl Publication { pub(crate) fn revision(&self) -> Option<String> { … } }
 #[ext(PathExt)] impl Path { fn stamp(&self) { … } }                                      // 3
 ```
-
-- Add a port trait only for an external boundary (storage, terminal, network) or several real implementations, not just to mock. Read values such as the current time at the entry point and pass them in; test with real adapters or in-memory fakes. RS007 checks `domain` reads no clock.
 
 ## Domain events
 

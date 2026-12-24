@@ -1,6 +1,6 @@
 ---
 name: code-style
-description: "Use when writing, editing or reviewing any Rust code: a string or constant for a fixed value such as 'GET', formatting, comments, doc comments, lint attributes such as #[allow], or lint policy in Cargo.toml or clippy.toml."
+description: "Use when writing, editing or reviewing any Rust code: a string or constant for a fixed value such as 'GET', generics or dyn, formatting, comments, doc comments, lint attributes such as #[allow], or lint policy in Cargo.toml or clippy.toml."
 metadata:
   always-on: true
 ---
@@ -12,6 +12,7 @@ Owns formatting, idioms, comments, documentation, and the lint policy above the 
 - Clippy runs `all` and `pedantic` at warn, allowing `must_use_candidate`, `missing_errors_doc`, `missing_panics_doc`, `similar_names` and `too_many_lines`; warnings fail CI (`cargo clippy -- -D warnings`). `check-rust-standards` checks the lint table turns on `all` and `pedantic` (RS104); review checks the allowed lints.
 - In a library, document every exported item with a one-line summary, plus `# Errors` and `# Panics` where not obvious, under `missing_docs = "warn"` (RS104). In an application, document only what needs it. Make each doc say more than the name.
 - Give a value from a fixed set a type, not a string: the type a dependency already provides, such as `http::Method`, otherwise an enum. Use a `const` for a single fixed value whose meaning the literal doesn't show.
+- Accept a capability through generics (`impl Trait`, `<T: Trait>`), and `dyn Trait` only for a mixed collection or to erase a type at a boundary. Share behaviour through small traits with default methods.
 
 ```rust
 client.request(Method::PATCH, url)         // not request("PATCH", url)
@@ -28,4 +29,4 @@ module_name_repetitions = "warn"
 
 ## Check
 
-Check the lint table, that docs add more than the name, and that no string stands for a value from a fixed set.
+Check the lint table, that docs add more than the name, that no string stands for a value from a fixed set, and that each `dyn` holds a mixed collection or erases a type at a boundary.

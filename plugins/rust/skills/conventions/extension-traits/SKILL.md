@@ -7,7 +7,7 @@ description: Use when writing or reviewing a Rust helper or free function whose 
 
 Owns how an extension trait is written: its form, name, receiver, methods, visibility and scope.
 
-[Domain design](../domain-design/SKILL.md#shared-behaviour) owns whether behaviour belongs on one: only behaviour true of every value of a foreign type does, after a crate-owned type's inherent method and a domain newtype.
+[Domain design](../domain-design/SKILL.md#behaviour) owns whether behaviour belongs on one: only behaviour true of every value of a foreign type does, after a crate-owned type's inherent method and a domain newtype.
 
 - Write a crate-private extension of one type as an `impl` block under `easy-ext`'s `#[ext(<Type>Ext)]` (`cargo add easy-ext` if missing). Hand-write the trait and impl only where `#[ext]` can't express it: an exported trait, one trait for several types, a blanket impl (`impl<T: Stream + ?Sized> StreamExt for T`) or a sealed trait.
 - Name the trait `<Type>Ext` for the foreign type it extends (`PathExt`, `RowExt`, `DateTimeExt`), one per foreign type per module.
