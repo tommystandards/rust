@@ -1,6 +1,8 @@
 ---
 name: project-layout
 description: "Use when adding, moving, renaming or removing a Rust file, module or crate, changing pub or mod, writing or reviewing #[cfg(unix)] or other platform code, a trait for I/O, mocks or several types, reading the clock or env, or wiring dependencies."
+metadata:
+  covers-files: ["**/*.rs"]
 ---
 
 # Rust project layout
