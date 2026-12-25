@@ -97,6 +97,7 @@ impl Source {
         found.extend(self.reasoned_panics());
         found.extend(self.pure_domain());
         found.extend(self.module_names());
+        found.extend(self.platform_files());
         found.extend(self.unit_tests());
         found.extend(self.extension_traits());
         found.extend(self.getter_names());

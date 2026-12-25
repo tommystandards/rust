@@ -32,6 +32,8 @@ pub enum Rule {
     GetterName,
     /// `sql_query` is never given a `format!` string.
     FormattedSql,
+    /// Code for one platform sits in a file of its own.
+    PlatformFile,
     /// Edition 2024.
     Edition,
     /// `rust-version` names the minor the package targets.
@@ -65,6 +67,7 @@ impl Rule {
             Self::ReasonedPanic => "RS011",
             Self::GetterName => "RS012",
             Self::FormattedSql => "RS013",
+            Self::PlatformFile => "RS014",
             Self::Edition => "RS101",
             Self::RustVersion => "RS102",
             Self::Toolchain => "RS103",

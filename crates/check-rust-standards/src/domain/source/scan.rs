@@ -92,6 +92,8 @@ pub(super) struct Module {
     pub(super) inline: Vec<String>,
     pub(super) has_body: bool,
     pub(super) path: Option<String>,
+    /// Its own `#[cfg]` names a platform.
+    pub(super) platform_only: bool,
 }
 
 /// The facts the source rules read, gathered in one pass over a file.
@@ -177,13 +179,21 @@ pub(super) impl [Attribute] {
     fn marks_test(&self) -> bool {
         self.iter().any(|attribute| {
             let path = attribute.path().joined();
-            path == "test"
-                || path.ends_with("::test")
-                || (path == "cfg"
-                    && attribute
-                        .parse_args::<syn::Meta>()
-                        .is_ok_and(|condition| condition.requires_test()))
-        })
+            path == "test" || path.ends_with("::test")
+        }) || self.conditions().any(|condition| condition.requires_test())
+    }
+
+    /// Whether one of the attributes is a `#[cfg(…)]` whose condition names a platform.
+    fn names_platform(&self) -> bool {
+        self.conditions()
+            .any(|condition| condition.names_platform())
+    }
+
+    /// The condition of each `#[cfg(…)]`.
+    fn conditions(&self) -> impl Iterator<Item = syn::Meta> {
+        self.iter()
+            .filter(|attribute| attribute.path().is_ident("cfg"))
+            .filter_map(|attribute| attribute.parse_args().ok())
     }
 
     /// The last segment of each trait the attributes derive.
@@ -217,6 +227,20 @@ impl syn::Meta {
                 .parse_args_with(Punctuated::<syn::Meta, Token![,]>::parse_terminated)
                 .is_ok_and(|conditions| conditions.iter().any(MetaExt::requires_test)),
             _ => false,
+        }
+    }
+
+    /// Whether the condition, or one inside its `all(…)`, `any(…)` or `not(…)`, is `unix`,
+    /// `windows` or a `target_os`, `target_family` or `target_vendor`.
+    fn names_platform(&self) -> bool {
+        match self {
+            syn::Meta::Path(path) => path.is_ident("unix") || path.is_ident("windows"),
+            syn::Meta::NameValue(pair) => ["target_os", "target_family", "target_vendor"]
+                .iter()
+                .any(|key| pair.path.is_ident(key)),
+            syn::Meta::List(list) => list
+                .parse_args_with(Punctuated::<syn::Meta, Token![,]>::parse_terminated)
+                .is_ok_and(|conditions| conditions.iter().any(MetaExt::names_platform)),
         }
     }
 }
@@ -567,6 +591,7 @@ impl<'ast> Visit<'ast> for Scanner {
             inline: self.inline.clone(),
             has_body: item.content.is_some(),
             path,
+            platform_only: item.attrs.names_platform(),
         };
         let located = self.located(value, item.ident.span());
         self.scan.modules.push(located);

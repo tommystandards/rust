@@ -155,6 +155,60 @@ fn modules_are_named_for_their_concept() {
 }
 
 #[test]
+fn a_module_for_one_platform_has_its_own_file() {
+    for condition in [
+        "unix",
+        "windows",
+        "not(unix)",
+        "target_os = \"linux\"",
+        "all(unix, not(target_os = \"macos\"))",
+        "any(target_family = \"wasm\", target_vendor = \"apple\")",
+    ] {
+        let project = Project::application();
+        project.write(
+            "src/sqlite.rs",
+            &format!("#[cfg({condition})]\nmod imp {{}}\n"),
+        );
+
+        assert_eq!(
+            project.findings(),
+            ["src/sqlite.rs:2: RS014"],
+            "{condition}"
+        );
+    }
+}
+
+#[test]
+fn a_module_split_into_platform_files_passes() {
+    let project = Project::application();
+    project
+        .write(
+            "src/sqlite.rs",
+            "#[cfg(unix)]\nmod unix;\n#[cfg(windows)]\nmod windows;\n\n\
+             #[cfg(unix)]\nuse unix as imp;\n#[cfg(windows)]\nuse windows as imp;\n\n\
+             pub(crate) fn close() {\n    imp::close();\n}\n",
+        )
+        .write("src/sqlite/unix.rs", "pub(super) fn close() {}\n")
+        .write("src/sqlite/windows.rs", "pub(super) fn close() {}\n");
+
+    assert_eq!(project.findings(), Vec::<String>::new());
+}
+
+#[test]
+fn an_inline_module_for_a_feature_or_for_one_platform_s_tests_may_stay() {
+    let project = Project::application();
+    project
+        .write(
+            "src/sqlite.rs",
+            "#[cfg(feature = \"unix\")]\nmod extra {}\n\n\
+             #[cfg(all(test, unix))]\nmod tests {\n    #[cfg(unix)]\n    mod files {}\n}\n",
+        )
+        .write("tests/it/cards.rs", "#[cfg(unix)]\nmod files {}\n");
+
+    assert_eq!(project.findings(), Vec::<String>::new());
+}
+
+#[test]
 fn unit_tests_sit_at_the_bottom_in_mod_tests() {
     let project = Project::application();
     project
