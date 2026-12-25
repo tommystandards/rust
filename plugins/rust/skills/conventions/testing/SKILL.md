@@ -1,6 +1,8 @@
 ---
 name: testing
 description: "Use when writing, changing or reviewing Rust tests: #[test] functions, integration tests under tests/, their names, fixtures, fakes and layout."
+metadata:
+  covers-files: ["**/*.rs"]
 ---
 
 # Rust testing
