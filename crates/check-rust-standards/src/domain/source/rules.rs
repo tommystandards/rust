@@ -442,6 +442,30 @@ impl Source {
             .collect()
     }
 
+    /// A module compiled for some platforms only is a file of its own, such as `unix.rs`, never
+    /// inline. Tests are left out, and so is other code under a platform's `#[cfg]`, which review
+    /// checks.
+    pub(super) fn platform_files(&self) -> Vec<Diagnostic> {
+        if self.in_tests() {
+            return Vec::new();
+        }
+        self.scan
+            .modules
+            .iter()
+            .filter(|module| !module.in_test && module.value.has_body && module.value.platform_only)
+            .map(|module| {
+                self.at(
+                    module.line,
+                    Rule::PlatformFile,
+                    format!(
+                        "move module {} to a file named for its platform, such as unix.rs",
+                        module.value.name
+                    ),
+                )
+            })
+            .collect()
+    }
+
     /// Unit tests are one inline `#[cfg(test)] mod tests` at the bottom of the file they test. A
     /// test-only module of another name in its own file, such as shared fixtures, is left to
     /// review.

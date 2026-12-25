@@ -1,11 +1,11 @@
 ---
 name: project-layout
-description: Use when adding, moving, renaming, splitting or removing a Rust file, module or crate, changing pub or mod, writing, changing or reviewing a trait for I/O, mocking or several implementations, reading the clock or environment, or wiring dependencies.
+description: "Use when adding, moving, renaming or removing a Rust file, module or crate, changing pub or mod, writing or reviewing #[cfg(unix)] or other platform code, a trait for I/O, mocks or several types, reading the clock or env, or wiring dependencies."
 ---
 
 # Rust project layout
 
-Owns workspace and crate layout, the module tree, visibility, port traits, and where dependencies are wired.
+Owns workspace and crate layout, the module tree, visibility, port traits, platform code, and where dependencies are wired.
 
 ## File structure
 
@@ -50,8 +50,43 @@ crates/
 - Make `main`, or one `run` it calls, the composition root: it reads input, configuration and values such as the current time, constructs the adapters, and passes the values and the adapters to the domain, adapters by reference or generic parameter, without a dependency-injection container.
 - Adapters own their wire and row types and convert them into domain types with `TryFrom` or `From` at the edge; wire types carry the serde derives, domain types none (RS007).
 
-[Testing](../testing/SKILL.md) owns integration-test layout.
+[Testing](../testing/SKILL.md) owns test layout, including tests for one platform.
+
+## Platform code
+
+```text
+src/processes/
+  ending.rs       # what the platforms share, and the interface callers use
+  ending/
+    unix.rs       # macOS and Linux
+    unix/
+      linux.rs    # where Linux differs
+      macos.rs
+    windows.rs
+```
+
+```rust
+// ending.rs
+#[cfg(unix)]
+mod unix;
+#[cfg(windows)]
+mod windows;
+
+#[cfg(unix)]
+use unix as imp;
+#[cfg(windows)]
+use windows as imp;
+
+pub fn end(children: Vec<Child>) -> Result<Vec<Ended>, EndError> {
+    imp::end(children)
+}
+```
+
+- Outside tests, put code that needs a platform `#[cfg]`, such as `unix`, `windows` or `target_os`, in a platform file, not an inline module (RS014). Leave in a shared function only its sole `#[cfg]` statement, when that is one line, alone or in a block with its `use`: `#[cfg(unix)] builder.mode(0o700);`. Code that compiles on every platform is shared, and branches with `cfg!(…)`.
+- Name each platform file for its `#[cfg]`, with `other.rs` for the remaining platforms, in the folder of the module it serves. Put the `#[cfg]`s on that module's `mod` and `use … as imp` lines only.
+- Define every name the module uses in each platform file, with the same signature, including a type for fields or variants that differ, so callers use the parent module and need no `#[cfg]`.
+- Share `unix.rs` between macOS and Linux, and move what differs, by the same test, to `unix/linux.rs` and `unix/macos.rs`. Where they share nothing, put `linux.rs` and `macos.rs` beside `windows.rs`.
 
 ## Check
 
-Check the ownership of logic, item visibility, dependency direction and what each port trait stands for. [Naming](../naming/SKILL.md)
+Check the ownership of logic, item visibility, dependency direction, what each port trait stands for, and that every platform `#[cfg]` outside tests is on a `mod` or `use … as imp` line or a function's sole one-line statement. [Naming](../naming/SKILL.md)

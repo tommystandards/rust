@@ -20,7 +20,7 @@ skill loads the whole rule. Use the skills relevant to the change.
 | [`rust:extension-traits`](plugins/rust/skills/conventions/extension-traits/SKILL.md) | Writing `<Type>Ext` traits with `easy-ext`'s `#[ext]`: naming, receivers, visibility and scope |
 | [`rust:naming`](plugins/rust/skills/conventions/naming/SKILL.md) | Type, function, method and module names |
 | [`rust:persistence`](plugins/rust/skills/conventions/persistence/SKILL.md) | Transactions, migrations, storage errors and real-engine tests |
-| [`rust:project-layout`](plugins/rust/skills/conventions/project-layout/SKILL.md) | Crates, modules, visibility, port traits and wiring |
+| [`rust:project-layout`](plugins/rust/skills/conventions/project-layout/SKILL.md) | Crates, modules, visibility, port traits, platform code and wiring |
 | [`rust:testing`](plugins/rust/skills/conventions/testing/SKILL.md) | Unit and integration test layout, and fakes |
 | [`rust:toolchain`](plugins/rust/skills/conventions/toolchain/SKILL.md) | Rust edition, toolchain selection, lints and CI |
 
@@ -118,6 +118,7 @@ it, and the checker checks that the lint table turns it on.
 | RS011 | `unreachable!` and `panic!` say why | [Error handling](plugins/rust/skills/conventions/error-handling/SKILL.md) |
 | RS012 | A getter has no `get_` prefix | [Naming](plugins/rust/skills/conventions/naming/SKILL.md) |
 | RS013 | Diesel's `sql_query` is never given a `format!` string written inline; review checks the rest, including that a statement with an unbindable part is chosen by a `match` over string constants | [Diesel persistence](plugins/diesel/skills/conventions/persistence/SKILL.md) |
+| RS014 | Outside tests, no inline module is under a platform's `#[cfg]`, one naming `unix`, `windows`, `target_os`, `target_family` or `target_vendor`; review checks other platform code | [Project layout](plugins/rust/skills/conventions/project-layout/SKILL.md) |
 | RS101–RS103 | Edition 2024, `rust-version` as a minor, and a `rust-toolchain.toml` pinned exactly for an application and to stable for a library, with Clippy, rustfmt and the minimal profile | [Toolchain](plugins/rust/skills/conventions/toolchain/SKILL.md) |
 | RS104 | The lint table sets Clippy `all` and `pedantic`, `unwrap_used`, `mod_module_files`, `module_name_repetitions`, and rustc `unsafe_code`, `unreachable_pub` and, in a library, `missing_docs` | [Code style](plugins/rust/skills/conventions/code-style/SKILL.md), [project layout](plugins/rust/skills/conventions/project-layout/SKILL.md) |
 | RS105 | `clippy.toml` or `.clippy.toml` sets `allow-unwrap-in-tests` | [Error handling](plugins/rust/skills/conventions/error-handling/SKILL.md) |
