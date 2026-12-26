@@ -44,7 +44,7 @@ crates/
 - Give a crate with I/O boundaries a `domain` module whose areas hold their model, port traits (`ports.rs`) and use cases (`service.rs`). Make adapters top-level modules named for what they adapt (`cli`, `sqlite`, `terminal`), not `application` or `infrastructure`. Group a pure library by concept. RS007 checks `domain` names no other top-level module, no I/O module or crate, no clock and no `print!` family; RS008 checks the module names.
 - Add a port trait only for an external boundary (storage, terminal, network) or several real implementations, not just to mock.
 - Put shared domain vocabulary in a domain module named for its concept (`domain::id`), not a `shared` or `common` bucket (RS008).
-- Group related modules under the concept they share. Use `gates/items/ownership.rs` and `gates/items/completion.rs` when both govern items. Keep a single concept such as `rate_limit.rs` together. Write a module with children as `foo.rs` plus `foo/` (Clippy `mod_module_files`).
+- Group related modules under the concept they share and omit the parent name from child filenames. Use `gates/items/ownership.rs` and `gates/items/completion.rs` when both govern items. Keep a single concept such as `rate_limit.rs` together. Write a module with children as `foo.rs` plus `foo/` (Clippy `mod_module_files`).
 - Make items private by default, `pub(crate)` for sharing inside the crate and `pub` only for exported API, with rustc `unreachable_pub = "warn"`.
 - In an application, give each item one path and re-export nothing. A library may `pub use` its API at the crate root and re-export dependency types its API exposes (RS001). Import by name, with a glob only for `use super::*` in test modules (`wildcard_imports`).
 - Make `main`, or one `run` it calls, the composition root: it reads input, configuration and values such as the current time, constructs the adapters, and passes the values and the adapters to the domain, adapters by reference or generic parameter, without a dependency-injection container.
@@ -89,4 +89,4 @@ pub fn end(children: Vec<Child>) -> Result<Vec<Ended>, EndError> {
 
 ## Check
 
-Check that each folder names a shared concept and that child filenames omit that prefix. Check the ownership of logic, item visibility, dependency direction, what each port trait stands for, and that every platform `#[cfg]` outside tests is on a `mod` or `use … as imp` line or a function's sole one-line statement. [Naming](../naming/SKILL.md)
+Check that each folder names a shared concept and that child filenames omit the parent name. Check the ownership of logic, item visibility, dependency direction, what each port trait stands for, and that every platform `#[cfg]` outside tests is on a `mod` or `use … as imp` line or a function's sole one-line statement. [Naming](../naming/SKILL.md)
