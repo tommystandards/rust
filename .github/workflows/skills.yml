@@ -9,6 +9,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: tommystandards/plugin-template@ef1032ebabc8be84419945ad38ce1f77f585fd48
+      - uses: tommystandards/plugin-template@02094dddc0a8f1222e555a5cd92ac5bf0bd7d590
         with:
           select: rust
