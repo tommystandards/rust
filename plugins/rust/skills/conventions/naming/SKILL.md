@@ -21,4 +21,4 @@ Owns how Rust items are named.
 
 ## Check
 
-Read each new or renamed type at its call sites and in field declarations. Check that the visible path identifies the subject once, the name holds for every valid value and each category word adds meaning.
+Read each new or renamed type at its call sites and in field declarations. Check that the visible path makes the subject clear. Only the main type may repeat its module name. Check that the name holds for every valid value and each category word adds meaning.
