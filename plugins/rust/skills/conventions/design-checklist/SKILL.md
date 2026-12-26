@@ -51,7 +51,7 @@ pub(crate) enum RenameError {
 - **Modules.** Each new module and what it owns, in one sentence. An area's model, port traits and use cases go under `domain`; each adapter module is named for what it adapts; a `shared` or `common` bucket is named for its concept. [Project layout](../project-layout/SKILL.md)
 - **Visibility.** Which items are exported, private or `pub(crate)`. [Project layout](../project-layout/SKILL.md)
 - **Wiring.** What `main` reads (input, configuration, the clock) and which adapters it builds and passes in. [Project layout](../project-layout/SKILL.md)
-- **Names.** Each new type named for what it is, its module supplying the context; a category word such as `Record` or `Manager` gives a reason. [Naming](../naming/SKILL.md)
+- **Names.** Show each new type as callers use it and check the path against the naming rules. [Naming](../naming/SKILL.md)
 
 ## Domain types
 
