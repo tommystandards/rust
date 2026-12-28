@@ -31,7 +31,7 @@ module_name_repetitions = "warn"
 
 At the [adapter](../project-layout/SKILL.md), decode and validate the fields that drive each decision as typed values. Before routing, changing state or causing other side effects, validate the wire structure the protocol requires for that action, including any required container type for opaque data. Keep uninterpreted contents and extensions raw or as `serde_json::Value`. Match known outcomes explicitly and handle malformed or unknown input as the protocol requires.
 
-For example, a relay matches the message kind, then the request ID for a control response. It forwards other kinds and other requests unchanged. For its own reply, the nested `response` must carry an explicit outcome. Success requires a payload object with opaque contents.
+For example, a relay matches the message kind, then the request ID for a control response. It forwards other kinds and other requests unchanged. For its own reply, the nested `response` object must carry an explicit outcome. Success requires a payload object with opaque contents.
 
 ```rust
 use serde_json::{Map, Value};
@@ -43,6 +43,9 @@ enum Reply {
     Error,
 }
 
+if !response.is_object() {
+    return Err(serde::de::Error::custom("expected a response object"));
+}
 match Reply::deserialize(response)? {
     Reply::Success { payload } => consume(payload),
     Reply::Error => refuse(),
