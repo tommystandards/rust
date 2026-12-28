@@ -29,17 +29,22 @@ module_name_repetitions = "warn"
 
 ## Incoming messages
 
-Before routing or acting on an incoming message, decode just the fields the decision needs into typed values and validate them at the [adapter](../project-layout/SKILL.md). Match known outcomes explicitly. Handle malformed or unknown input as the protocol requires. Leave opaque payloads and extension fields as raw data or `serde_json::Value` until you need to interpret them.
+At the [adapter](../project-layout/SKILL.md), decode and validate the fields that drive each decision as typed values. Before routing, changing state or causing other side effects, validate the wire structure the protocol requires for that action, including any required container type for opaque data. Keep uninterpreted contents and extensions raw or as `serde_json::Value`. Match known outcomes explicitly and handle malformed or unknown input as the protocol requires.
 
-For example, a relay matches the message kind, then the request ID for a control response. It forwards other kinds and other requests unchanged. For its own reply it decodes the nested `response` object. A missing, mistyped or unknown `subtype` returns an error.
+For example, a relay matches the message kind, then the request ID for a control response. It forwards other kinds and other requests unchanged. For its own reply, the nested `response` must carry an explicit outcome. Success requires a payload object with opaque contents.
 
 ```rust
+use serde_json::{Map, Value};
+
 #[derive(Deserialize)]
 #[serde(tag = "subtype", rename_all = "snake_case")]
-enum Reply { Success, Error }
+enum Reply {
+    Success { payload: Map<String, Value> },
+    Error,
+}
 
 match Reply::deserialize(response)? {
-    Reply::Success => consume(),
+    Reply::Success { payload } => consume(payload),
     Reply::Error => refuse(),
 }
 ```
@@ -48,4 +53,4 @@ match Reply::deserialize(response)? {
 
 Check the lint table, that docs attach to the intended item and add more than its name, that fixed choices stay typed outside their wire or row representation and conversion, and that each `dyn` holds a mixed collection or erases a type at a boundary.
 
-Trace each decision to its validated fields. Test each known outcome and check that missing, mistyped and unknown tags cannot count as success. Where the protocol calls for passthrough, test that unrelated messages and unknown fields survive unchanged.
+Trace each decision to its validated fields. Test each known outcome. Verify that missing, mistyped or unknown tags and correctly tagged messages with invalid structure cannot trigger success or its side effects. Include forms the decoder accepts, such as a positional array where the protocol requires an object. Where the protocol calls for passthrough, test that unrelated messages and unknown fields survive unchanged.
