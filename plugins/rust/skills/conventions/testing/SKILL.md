@@ -1,14 +1,19 @@
 ---
 name: testing
-description: "Use when writing, changing or reviewing Rust tests: #[test] functions, integration tests under tests/, their names, fixtures, fakes and layout."
+description: Use when planning, placing, moving or reviewing Rust tests, deciding between unit and integration coverage, or organising tests.rs, tests/it, platform cases or shared fixtures.
 ---
 
 # Rust testing
 
-Owns unit and integration tests, their naming and layout, fixtures and fakes.
+Owns the choice of test boundary and the layout of Rust test suites.
 
-Put unit tests in a `#[cfg(test)] mod tests` at the bottom of the file they test, and integration tests in one binary, `tests/it/main.rs`, with a module per area (RS009). Test a [platform file's](../project-layout/SKILL.md#platform-code) code in that file, and keep any other test only one platform can run with its subject's tests, under `#[cfg]`. Give a test that needs a port a real adapter or an in-memory fake.
+Choose the smallest boundary that can expose the failure.
+
+- [Unit tests](../unit-tests/SKILL.md) exercise a module's behaviour. For a new suite, end the module with `#[cfg(test)] mod tests;` and put the body in its child file, such as `src/card/tests.rs` for `src/card.rs`. Keep one tests child. If both crate roots would load the same `src/tests.rs`, put each suite under its subject module. Existing inline suites may stay at the end (RS009).
+- [Integration tests](../integration-tests/SKILL.md) exercise the public API, executable or wiring between real components. Group them by area under one test target, `tests/it/main.rs` (RS009).
+
+Keep platform cases with their subject. A [platform module](../project-layout/SKILL.md#platform-code) passes its platform condition to its children. In a shared suite, gate only the cases and helpers that need it.
 
 ## Check
 
-Check where each new test sits, and that any port it needs is a real adapter or an in-memory fake.
+Check which defect each boundary can expose. When extracting a suite, check relative fixture paths and compare the tests discovered by `cargo test -- --list` before and after the move.

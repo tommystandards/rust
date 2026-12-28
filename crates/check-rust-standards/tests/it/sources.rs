@@ -477,12 +477,28 @@ fn an_extension_is_named_for_its_type_not_a_type_argument() {
 }
 
 #[test]
-fn unit_tests_live_in_the_file_they_test() {
+fn a_separate_tests_file_is_a_test_only_child() {
     let project = Project::application();
     project
         .write(
             "src/sqlite.rs",
             &format!("{SQLITE}#[cfg(test)]\nmod tests;\n"),
+        )
+        .write(
+            "src/sqlite/tests.rs",
+            "#[cfg(unix)]\nmod files {}\n\n#[test]\nfn opens() {}\n",
+        );
+
+    assert_eq!(project.findings(), Vec::<String>::new());
+}
+
+#[test]
+fn a_separate_tests_module_still_comes_last() {
+    let project = Project::application();
+    project
+        .write(
+            "src/sqlite.rs",
+            &format!("{SQLITE}#[cfg(test)]\nmod tests;\nfn later() {{}}\n"),
         )
         .write("src/sqlite/tests.rs", "");
 
