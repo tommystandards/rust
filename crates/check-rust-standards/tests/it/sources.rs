@@ -507,6 +507,34 @@ fn a_test_alias_cannot_hide_a_misplaced_production_test_module() {
 }
 
 #[test]
+fn a_path_alias_and_the_original_module_can_have_different_children() {
+    let alias = "#[cfg(test)]\n#[path = \"sqlite.rs\"]\nmod support;\n";
+    for library in [format!("{LIBRARY}{alias}"), format!("{alias}{LIBRARY}")] {
+        let project = Project::application();
+        project
+            .write("src/lib.rs", &library)
+            .write(
+                "src/sqlite.rs",
+                "fn shared() { panic!() }\n#[cfg(test)]\nmod tests;\n",
+            )
+            .write(
+                "src/sqlite/tests.rs",
+                "#[test]\nfn original() { panic!() }\n",
+            )
+            .write("src/tests.rs", "#[test]\nfn alias() { panic!() }\n");
+
+        assert_eq!(
+            project.findings(),
+            [
+                "src/sqlite/tests.rs:2: RS011",
+                "src/sqlite.rs:1: RS011",
+                "src/tests.rs:2: RS011",
+            ]
+        );
+    }
+}
+
+#[test]
 fn a_separate_tests_module_still_comes_last() {
     let project = Project::application();
     project

@@ -379,9 +379,12 @@ impl Checkout {
                 test_only: kind == Crate::Test,
                 owns_folder: true,
             }]);
-            let mut seen = BTreeSet::new();
+            // A #[path] alias can resolve children relative to a different folder.
+            // Follow both layouts, but diagnose the shared source only once.
+            let mut visited = BTreeSet::new();
+            let mut checked = BTreeSet::new();
             while let Some(file) = pending.pop_front() {
-                if !seen.insert(file.path.clone()) {
+                if !visited.insert((file.path.clone(), file.owns_folder)) {
                     continue;
                 }
                 let text = self.text(&file.path)?;
@@ -409,7 +412,7 @@ impl Checkout {
                             owns_folder,
                         };
                         // A file reached through both paths must get production checks
-                        // before a test-only alias can claim its entry in seen.
+                        // before a test-only alias can claim the file.
                         if child.test_only {
                             pending.push_back(child);
                         } else {
@@ -417,7 +420,9 @@ impl Checkout {
                         }
                     }
                 }
-                found.push(source);
+                if checked.insert(file.path) {
+                    found.push(source);
+                }
             }
         }
         Ok(found)
