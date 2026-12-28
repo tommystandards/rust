@@ -21,7 +21,7 @@ Each project chooses its crates, as `dev:adopting-conventions` keeps them, excep
 ## Using what a dependency provides
 
 - Parse, encode and convert through the library's own trait (serde's `Deserialize` and `Serialize`, rusqlite's `FromSql` and `ToSql`, `FromStr`), enabling the crate's feature for the foreign type. Write your own only when the library's behaviour conflicts with a contract, and record that contract beside the code.
-- Parse external data into typed wire structs (`#[derive(Deserialize)]`) at the adapter edge rather than navigating `serde_json::Value`.
+- Decode external data into wire types at the adapter edge. With serde, derive `Deserialize` for the fields you use. See [incoming messages](../code-style/SKILL.md#incoming-messages) for decisions inside the adapter.
 
 ```rust
 /// RFC 3339 UTC text ending in `Z`; queries order these columns as text.
@@ -35,4 +35,4 @@ struct Head { sha: String }               // pull.head.sha, not value["head"]["s
 
 ## Check
 
-Check that general-purpose code was searched for on crates.io, that dependencies' own traits are used, and in review report hand-written code a maintained crate provides.
+Check that general-purpose code was searched for on crates.io and that conversions use dependencies' own traits, including decoding into wire types. In review, report hand-written code a maintained crate provides.
