@@ -470,7 +470,7 @@ impl Source {
     /// test-only module of another name in its own file, such as shared fixtures, is left to
     /// review.
     pub(super) fn unit_tests(&self) -> Vec<Diagnostic> {
-        if self.crate_kind == Crate::Test {
+        if self.in_tests() {
             return Vec::new();
         }
         let last = self.items.len().saturating_sub(1);

@@ -486,7 +486,7 @@ fn a_separate_tests_file_is_a_test_only_child() {
         )
         .write(
             "src/sqlite/tests.rs",
-            "#[cfg(unix)]\nmod files {}\n\n#[test]\nfn opens() {}\n",
+            "#[cfg(all(test, unix))]\nmod files {}\n\n#[test]\nfn opens() {}\n",
         );
 
     assert_eq!(project.findings(), Vec::<String>::new());
