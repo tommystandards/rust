@@ -535,6 +535,21 @@ fn a_path_alias_and_the_original_module_can_have_different_children() {
 }
 
 #[test]
+fn a_shared_file_keeps_its_domain_checks_in_either_declaration_order() {
+    let aliases = "#[path = \"ledger.rs\"]\nmod alias;\nmod ledger;\n";
+    for library in [format!("{LIBRARY}{aliases}"), format!("{aliases}{LIBRARY}")] {
+        let project = Project::application();
+        project
+            .write("src/lib.rs", &library)
+            .write("src/ledger.rs", "mod domain;\n")
+            .write("src/ledger/domain.rs", "")
+            .write("src/domain.rs", "fn report() { println!(\"value\"); }\n");
+
+        assert_eq!(project.findings(), ["src/domain.rs:1: RS007"]);
+    }
+}
+
+#[test]
 fn a_separate_tests_module_still_comes_last() {
     let project = Project::application();
     project

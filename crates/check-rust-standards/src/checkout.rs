@@ -1,5 +1,5 @@
 use std::{
-    collections::{BTreeMap, BTreeSet, VecDeque},
+    collections::{BTreeMap, BTreeSet},
     fs, io,
     path::{Component, Path, PathBuf},
 };
@@ -373,18 +373,22 @@ impl Checkout {
 
         let mut found = Vec::new();
         for (start, kind) in starts {
-            let mut pending = VecDeque::from([Pending {
+            let mut pending = vec![Pending {
                 path: start,
                 module: Vec::new(),
                 test_only: kind == Crate::Test,
                 owns_folder: true,
-            }]);
-            // A #[path] alias can resolve children relative to a different folder.
-            // Follow both layouts, but diagnose the shared source only once.
-            let mut visited = BTreeSet::new();
-            let mut checked = BTreeSet::new();
-            while let Some(file) = pending.pop_front() {
-                if !visited.insert((file.path.clone(), file.owns_folder)) {
+            }];
+            let mut seen = BTreeSet::new();
+            while let Some(file) = pending.pop() {
+                // Aliases can change child resolution and which rules apply. Only the
+                // top-level module matters to the rules, so cycles stay bounded.
+                if !seen.insert((
+                    file.path.clone(),
+                    file.owns_folder,
+                    file.test_only,
+                    file.module.first().cloned(),
+                )) {
                     continue;
                 }
                 let text = self.text(&file.path)?;
@@ -405,24 +409,15 @@ impl Checkout {
                         let mut module = file.module.clone();
                         module.extend(declaration.inline.iter().cloned());
                         module.push(declaration.name.clone());
-                        let child = Pending {
+                        pending.push(Pending {
                             path,
                             module,
                             test_only: file.test_only || declaration.test_only,
                             owns_folder,
-                        };
-                        // A file reached through both paths must get production checks
-                        // before a test-only alias can claim the file.
-                        if child.test_only {
-                            pending.push_back(child);
-                        } else {
-                            pending.push_front(child);
-                        }
+                        });
                     }
                 }
-                if checked.insert(file.path) {
-                    found.push(source);
-                }
+                found.push(source);
             }
         }
         Ok(found)
