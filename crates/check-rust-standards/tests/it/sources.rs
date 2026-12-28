@@ -486,10 +486,24 @@ fn a_separate_tests_file_is_a_test_only_child() {
         )
         .write(
             "src/sqlite/tests.rs",
-            "#[cfg(all(test, unix))]\nmod files {}\n\n#[test]\nfn opens() {}\n",
+            "#[cfg(unix)]\nmod files {}\n#[cfg(all(test, unix))]\nmod paths {}\n\n#[test]\nfn opens() {}\n",
         );
 
     assert_eq!(project.findings(), Vec::<String>::new());
+}
+
+#[test]
+fn a_test_alias_cannot_hide_a_misplaced_production_test_module() {
+    let alias = "#[cfg(test)]\n#[path = \"sqlite.rs\"]\nmod support;\n";
+    for library in [format!("{LIBRARY}{alias}"), format!("{alias}{LIBRARY}")] {
+        let project = Project::application();
+        project.write("src/lib.rs", &library).write(
+            "src/sqlite.rs",
+            "#[cfg(test)]\nmod tests {}\nfn later() {}\n",
+        );
+
+        assert_eq!(project.findings(), ["src/sqlite.rs:2: RS009"]);
+    }
 }
 
 #[test]

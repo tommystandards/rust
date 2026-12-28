@@ -1,5 +1,5 @@
 use std::{
-    collections::{BTreeMap, BTreeSet},
+    collections::{BTreeMap, BTreeSet, VecDeque},
     fs, io,
     path::{Component, Path, PathBuf},
 };
@@ -373,14 +373,14 @@ impl Checkout {
 
         let mut found = Vec::new();
         for (start, kind) in starts {
-            let mut pending = vec![Pending {
+            let mut pending = VecDeque::from([Pending {
                 path: start,
                 module: Vec::new(),
                 test_only: kind == Crate::Test,
                 owns_folder: true,
-            }];
+            }]);
             let mut seen = BTreeSet::new();
-            while let Some(file) = pending.pop() {
+            while let Some(file) = pending.pop_front() {
                 if !seen.insert(file.path.clone()) {
                     continue;
                 }
@@ -402,12 +402,19 @@ impl Checkout {
                         let mut module = file.module.clone();
                         module.extend(declaration.inline.iter().cloned());
                         module.push(declaration.name.clone());
-                        pending.push(Pending {
+                        let child = Pending {
                             path,
                             module,
                             test_only: file.test_only || declaration.test_only,
                             owns_folder,
-                        });
+                        };
+                        // A file reached through both paths must get production checks
+                        // before a test-only alias can claim its entry in seen.
+                        if child.test_only {
+                            pending.push_back(child);
+                        } else {
+                            pending.push_front(child);
+                        }
                     }
                 }
                 found.push(source);
