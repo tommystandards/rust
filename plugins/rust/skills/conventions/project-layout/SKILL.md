@@ -1,11 +1,11 @@
 ---
 name: project-layout
-description: Use when adding, changing or reviewing Rust adapters, platform code or traits for I/O, mocks or several types, adding, moving, renaming or removing files, modules or crates, editing pub or mod, reading the clock or env, or wiring dependencies.
+description: "Use when adding, moving, renaming or removing a Rust file, module or crate, changing pub or mod, writing or reviewing #[cfg(unix)] or other platform code, a trait for I/O, mocks or several types, reading the clock or env, or wiring dependencies."
 ---
 
 # Rust project layout
 
-Owns workspace and crate layout, module structure and responsibilities, visibility, port traits, platform code and dependency wiring.
+Owns workspace and crate layout, the module tree, visibility, port traits, platform code, and where dependencies are wired.
 
 ## File structure
 
@@ -44,14 +44,13 @@ crates/
 - Give a crate with I/O boundaries a `domain` module whose areas hold their model, port traits (`ports.rs`) and use cases (`service.rs`). Make adapters top-level modules named for what they adapt (`cli`, `sqlite`, `terminal`), not `application` or `infrastructure`. Group a pure library by concept. RS007 checks `domain` names no other top-level module, no I/O module or crate, no clock and no `print!` family; RS008 checks the module names.
 - Add a port trait only for an external boundary (storage, terminal, network) or several real implementations, not just to mock.
 - Put shared domain vocabulary in a domain module named for its concept (`domain::id`), not a `shared` or `common` bucket (RS008).
-- Give each shared [lifecycle decision](../domain-design/SKILL.md#state) and reusable contract one owner in the module for its concept. For example, `job::Job::cancel` decides whether cancellation is still allowed. Both the CLI and the HTTP handler call it.
 - Group related modules under the concept they share and omit the parent name from child filenames. Use `gates/items/ownership.rs` and `gates/items/completion.rs` when both govern items. Keep a single concept such as `rate_limit.rs` together. Write a module with children as `foo.rs` plus `foo/` (Clippy `mod_module_files`).
 - Make items private by default, `pub(crate)` for sharing inside the crate and `pub` only for exported API, with rustc `unreachable_pub = "warn"`.
 - In an application, give each item one path and re-export nothing. A library may `pub use` its API at the crate root and re-export dependency types its API exposes (RS001). Import by name, with a glob only for `use super::*` in test modules (`wildcard_imports`).
 - Make `main`, or one `run` it calls, the composition root: it reads input, configuration and values such as the current time, constructs the adapters, and passes the values and the adapters to the domain, adapters by reference or generic parameter, without a dependency-injection container.
-- Keep protocol-specific IDs, event ordering and concurrency rules in the adapter that needs them. Adapters own their wire and row types and convert them into domain types with `TryFrom` or `From` at the edge. Wire types carry the serde derives, domain types none (RS007).
+- Adapters own their wire and row types and convert them into domain types with `TryFrom` or `From` at the edge; wire types carry the serde derives, domain types none (RS007).
 
-[Testing](../testing/SKILL.md) owns test layout, including tests for one platform.
+[Modularization](../modularization/SKILL.md) covers which module owns a decision and how other modules use it. [Testing](../testing/SKILL.md) owns test layout, including tests for one platform.
 
 ## Platform code
 
@@ -91,5 +90,3 @@ pub fn end(children: Vec<Child>) -> Result<Vec<Ended>, EndError> {
 ## Check
 
 Check that each folder names a shared concept and that child filenames omit the parent name. Check the ownership of logic, item visibility, dependency direction, what each port trait stands for, and that every platform `#[cfg]` outside tests is on a `mod` or `use … as imp` line or a function's sole one-line statement. [Naming](../naming/SKILL.md)
-
-For every new or changed adapter, trace each shared decision and contract to its owner. Compare with another implementation when one exists. Look for duplicated decisions and for shared code that assumes the behaviour of one adapter.

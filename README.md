@@ -18,6 +18,7 @@ skill loads the whole rule. Use the skills relevant to the change.
 | [`rust:domain-design`](plugins/rust/skills/conventions/domain-design/SKILL.md) | Domain values, entities and their restore, state transitions and which type owns a behaviour |
 | [`rust:error-handling`](plugins/rust/skills/conventions/error-handling/SKILL.md) | Operation errors, propagation and panics |
 | [`rust:extension-traits`](plugins/rust/skills/conventions/extension-traits/SKILL.md) | Writing `<Type>Ext` traits with `easy-ext`'s `#[ext]`: naming, receivers, visibility and scope |
+| [`rust:modularization`](plugins/rust/skills/conventions/modularization/SKILL.md) | Modular monolith boundaries, ownership of decisions and contracts between modules |
 | [`rust:naming`](plugins/rust/skills/conventions/naming/SKILL.md) | Type, function, method and module names |
 | [`rust:persistence`](plugins/rust/skills/conventions/persistence/SKILL.md) | Transactions, migrations, storage errors and real-engine tests |
 | [`rust:project-layout`](plugins/rust/skills/conventions/project-layout/SKILL.md) | Crates, modules, visibility, port traits, platform code and wiring |
