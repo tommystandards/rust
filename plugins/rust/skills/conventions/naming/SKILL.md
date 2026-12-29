@@ -1,6 +1,6 @@
 ---
 name: naming
-description: Use when naming or renaming any Rust type, function, method, module, field or variable, including while writing new code.
+description: Use when naming, renaming or reviewing a Rust type, function, method, module, field or variable, or when allowing new values for a Rust type or putting an unchanged type to a new use.
 metadata:
   always-on: true
 ---
@@ -21,4 +21,4 @@ Owns how Rust items are named.
 
 ## Check
 
-Read each new or renamed type at its call sites and in field declarations. Check that the visible path makes the subject clear. Only the main type may repeat its module name. Check that the name holds for every valid value and each category word adds meaning.
+Read a type at its call sites and in field declarations when you introduce it, rename it or allow new values. Do the same for a new use even if the type and its valid values stay the same. Check that the visible path makes the subject clear. Only the main type may repeat its module name. Check that the name fits every valid value and supported use, and that each category word adds meaning.
