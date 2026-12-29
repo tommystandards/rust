@@ -1,6 +1,6 @@
 ---
 name: project-layout
-description: "Use when adding, moving, renaming or removing a Rust file, module or crate, changing pub or mod, writing or reviewing #[cfg(unix)] or other platform code, a trait for I/O, mocks or several types, reading the clock or env, or wiring dependencies."
+description: Use when writing or reviewing Rust adapter wire or row types and conversions, adding, moving, renaming or removing files, modules or crates, changing pub or mod, platform code, traits for I/O, mocks or several types, clock or env access, or wiring.
 ---
 
 # Rust project layout
@@ -50,7 +50,7 @@ crates/
 - Make `main`, or one `run` it calls, the composition root: it reads input, configuration and values such as the current time, constructs the adapters, and passes the values and the adapters to the domain, adapters by reference or generic parameter, without a dependency-injection container.
 - Adapters own their wire and row types and convert them into domain types with `TryFrom` or `From` at the edge; wire types carry the serde derives, domain types none (RS007).
 
-[Testing](../testing/SKILL.md) owns test layout, including tests for one platform.
+[Modularization](../modularization/SKILL.md) covers which module owns a decision and how other modules use it. [Testing](../testing/SKILL.md) owns test layout, including tests for one platform.
 
 ## Platform code
 

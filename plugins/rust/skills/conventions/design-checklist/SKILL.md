@@ -48,7 +48,7 @@ pub(crate) enum RenameError {
 ## Structure
 
 - **Crates.** One package, or a workspace for a concrete reason (compile parallelism, isolating a heavy dependency, a second binary, publishing), split by subsystem. [Project layout](../project-layout/SKILL.md)
-- **Modules.** Each new module and what it owns, in one sentence. An area's model, port traits and use cases go under `domain`; each adapter module is named for what it adapts; a `shared` or `common` bucket is named for its concept. [Project layout](../project-layout/SKILL.md)
+- **Modules.** Describe each new module and its responsibility in one sentence. Identify the owner of each changed decision, the operations its callers use and where the modules live. [Modularization](../modularization/SKILL.md) and [project layout](../project-layout/SKILL.md)
 - **Visibility.** Which items are exported, private or `pub(crate)`. [Project layout](../project-layout/SKILL.md)
 - **Wiring.** What `main` reads (input, configuration, the clock) and which adapters it builds and passes in. [Project layout](../project-layout/SKILL.md)
 - **Names.** Show each new type as callers use it and check the path against the naming rules. [Naming](../naming/SKILL.md)
