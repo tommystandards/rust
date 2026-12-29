@@ -477,12 +477,85 @@ fn an_extension_is_named_for_its_type_not_a_type_argument() {
 }
 
 #[test]
-fn unit_tests_live_in_the_file_they_test() {
+fn a_separate_tests_file_is_a_test_only_child() {
     let project = Project::application();
     project
         .write(
             "src/sqlite.rs",
             &format!("{SQLITE}#[cfg(test)]\nmod tests;\n"),
+        )
+        .write(
+            "src/sqlite/tests.rs",
+            "#[cfg(unix)]\nmod files {}\n#[cfg(all(test, unix))]\nmod paths {}\n\n#[test]\nfn opens() {}\n",
+        );
+
+    assert_eq!(project.findings(), Vec::<String>::new());
+}
+
+#[test]
+fn a_test_alias_cannot_hide_a_misplaced_production_test_module() {
+    let alias = "#[cfg(test)]\n#[path = \"sqlite.rs\"]\nmod support;\n";
+    for library in [format!("{LIBRARY}{alias}"), format!("{alias}{LIBRARY}")] {
+        let project = Project::application();
+        project.write("src/lib.rs", &library).write(
+            "src/sqlite.rs",
+            "#[cfg(test)]\nmod tests {}\nfn later() {}\n",
+        );
+
+        assert_eq!(project.findings(), ["src/sqlite.rs:2: RS009"]);
+    }
+}
+
+#[test]
+fn a_path_alias_and_the_original_module_can_have_different_children() {
+    let alias = "#[cfg(test)]\n#[path = \"sqlite.rs\"]\nmod support;\n";
+    for library in [format!("{LIBRARY}{alias}"), format!("{alias}{LIBRARY}")] {
+        let project = Project::application();
+        project
+            .write("src/lib.rs", &library)
+            .write(
+                "src/sqlite.rs",
+                "fn shared() { panic!() }\n#[cfg(test)]\nmod tests;\n",
+            )
+            .write(
+                "src/sqlite/tests.rs",
+                "#[test]\nfn original() { panic!() }\n",
+            )
+            .write("src/tests.rs", "#[test]\nfn alias() { panic!() }\n");
+
+        assert_eq!(
+            project.findings(),
+            [
+                "src/sqlite/tests.rs:2: RS011",
+                "src/sqlite.rs:1: RS011",
+                "src/tests.rs:2: RS011",
+            ]
+        );
+    }
+}
+
+#[test]
+fn a_shared_file_keeps_its_domain_checks_in_either_declaration_order() {
+    let aliases = "#[path = \"ledger.rs\"]\nmod alias;\nmod ledger;\n";
+    for library in [format!("{LIBRARY}{aliases}"), format!("{aliases}{LIBRARY}")] {
+        let project = Project::application();
+        project
+            .write("src/lib.rs", &library)
+            .write("src/ledger.rs", "mod domain;\n")
+            .write("src/ledger/domain.rs", "")
+            .write("src/domain.rs", "fn report() { println!(\"value\"); }\n");
+
+        assert_eq!(project.findings(), ["src/domain.rs:1: RS007"]);
+    }
+}
+
+#[test]
+fn a_separate_tests_module_still_comes_last() {
+    let project = Project::application();
+    project
+        .write(
+            "src/sqlite.rs",
+            &format!("{SQLITE}#[cfg(test)]\nmod tests;\nfn later() {{}}\n"),
         )
         .write("src/sqlite/tests.rs", "");
 

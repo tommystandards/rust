@@ -381,7 +381,14 @@ impl Checkout {
             }];
             let mut seen = BTreeSet::new();
             while let Some(file) = pending.pop() {
-                if !seen.insert(file.path.clone()) {
+                // Aliases can change child resolution and which rules apply. Only the
+                // top-level module matters to the rules, so cycles stay bounded.
+                if !seen.insert((
+                    file.path.clone(),
+                    file.owns_folder,
+                    file.test_only,
+                    file.module.first().cloned(),
+                )) {
                     continue;
                 }
                 let text = self.text(&file.path)?;

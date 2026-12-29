@@ -79,7 +79,7 @@ pub(crate) enum RenameError {
 
 ## Tests and toolchain
 
-- **Tests.** The acceptance cases as things to observe, each with its tier: a unit test in the file it tests, or the integration binary in `tests/it` with a module per area; which need a real adapter or in-memory fake, and which the real storage engine. [Testing](../testing/SKILL.md); [persistence](../persistence/SKILL.md)
+- **Tests.** For each acceptance case, name the observable outcome, the test boundary and any real adapter, in-memory fake or storage engine it needs. [Testing](../testing/SKILL.md); [persistence](../persistence/SKILL.md)
 - **Toolchain.** Whether the change touches the edition, toolchain pin, `rust-version`, feature flags or the CI gate, and whether it needs `unsafe`, which crates forbid. [Toolchain](../toolchain/SKILL.md)
 
 ## Check

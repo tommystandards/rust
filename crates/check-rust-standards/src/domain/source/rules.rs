@@ -466,11 +466,11 @@ impl Source {
             .collect()
     }
 
-    /// Unit tests are one inline `#[cfg(test)] mod tests` at the bottom of the file they test. A
+    /// Declare the tests child last, whether its body is inline or in a separate file. A
     /// test-only module of another name in its own file, such as shared fixtures, is left to
     /// review.
     pub(super) fn unit_tests(&self) -> Vec<Diagnostic> {
-        if self.crate_kind == Crate::Test {
+        if self.in_tests() {
             return Vec::new();
         }
         let last = self.items.len().saturating_sub(1);
@@ -488,12 +488,8 @@ impl Source {
             })
             .filter_map(|(index, module)| {
                 let line = module.ident.span().line();
-                if module.ident != "tests" || module.content.is_none() {
-                    Some(self.at(
-                        line,
-                        Rule::TestLayout,
-                        "write unit tests in one mod tests in the file they test",
-                    ))
+                if module.ident != "tests" {
+                    Some(self.at(line, Rule::TestLayout, "name the unit test module tests"))
                 } else if index == last {
                     None
                 } else {
