@@ -1,6 +1,6 @@
 ---
 name: modularization
-description: Use when designing or reviewing a Rust modular monolith, dividing responsibilities between modules, changing cross-module calls, sharing contracts or lifecycle logic or adding, changing or reviewing a Rust adapter.
+description: Use when adding, changing or reviewing a decision in a Rust module, designing or reviewing a modular monolith, dividing responsibilities, changing cross-module calls, sharing contracts or lifecycle logic or writing or reviewing Rust adapters.
 ---
 
 # Rust modularization
