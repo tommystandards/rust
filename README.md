@@ -18,10 +18,13 @@ skill loads the whole rule. Use the skills relevant to the change.
 | [`rust:domain-design`](plugins/rust/skills/conventions/domain-design/SKILL.md) | Domain values, entities and their restore, state transitions and which type owns a behaviour |
 | [`rust:error-handling`](plugins/rust/skills/conventions/error-handling/SKILL.md) | Operation errors, propagation and panics |
 | [`rust:extension-traits`](plugins/rust/skills/conventions/extension-traits/SKILL.md) | Writing `<Type>Ext` traits with `easy-ext`'s `#[ext]`: naming, receivers, visibility and scope |
+| [`rust:modularization`](plugins/rust/skills/conventions/modularization/SKILL.md) | Modular monolith boundaries, ownership of decisions and contracts between modules |
 | [`rust:naming`](plugins/rust/skills/conventions/naming/SKILL.md) | Type, function, method and module names |
 | [`rust:persistence`](plugins/rust/skills/conventions/persistence/SKILL.md) | Transactions, migrations, storage errors and real-engine tests |
 | [`rust:project-layout`](plugins/rust/skills/conventions/project-layout/SKILL.md) | Crates, modules, visibility, port traits, platform code and wiring |
-| [`rust:testing`](plugins/rust/skills/conventions/testing/SKILL.md) | Unit and integration test layout, and fakes |
+| [`rust:testing`](plugins/rust/skills/conventions/testing/SKILL.md) | Choosing test boundaries and organising suites |
+| [`rust:unit-tests`](plugins/rust/skills/conventions/unit-tests/SKILL.md) | Module fixtures, fakes and assertions about state changes |
+| [`rust:integration-tests`](plugins/rust/skills/conventions/integration-tests/SKILL.md) | Public APIs, compiled commands, real adapters and isolated resources |
 | [`rust:toolchain`](plugins/rust/skills/conventions/toolchain/SKILL.md) | Rust edition, toolchain selection, lints and CI |
 
 ### Framework plugins
@@ -113,7 +116,7 @@ it, and the checker checks that the lint table turns it on.
 | RS006 | A `Box<dyn Error>` is `Send + Sync` | [Error handling](plugins/rust/skills/conventions/error-handling/SKILL.md) |
 | RS007 | Outside its tests, `domain` names no other top-level module, I/O module or crate, clock, `print!` macro, serde, `Rc`, `RefCell` or `Deref` | [Project layout](plugins/rust/skills/conventions/project-layout/SKILL.md), [domain design](plugins/rust/skills/conventions/domain-design/SKILL.md) |
 | RS008 | Outside tests, no module is named `shared`, `common`, `application` or `infrastructure` | [Project layout](plugins/rust/skills/conventions/project-layout/SKILL.md) |
-| RS009 | Unit tests are one inline `#[cfg(test)] mod tests` at the bottom of their file; integration tests are modules of `tests/it/main.rs` | [Testing](plugins/rust/skills/conventions/testing/SKILL.md) |
+| RS009 | Declare the `tests` child last, inline or in a separate file. Integration tests are modules of `tests/it/main.rs` | [Testing](plugins/rust/skills/conventions/testing/SKILL.md) |
 | RS010 | An `#[ext]` block is named `<Type>Ext`, extends `str`, `Path`, `[T]`, `OsStr` or `CStr` rather than its owned form, and every method borrows `self` | [Extension traits](plugins/rust/skills/conventions/extension-traits/SKILL.md) |
 | RS011 | `unreachable!` and `panic!` say why | [Error handling](plugins/rust/skills/conventions/error-handling/SKILL.md) |
 | RS012 | A getter has no `get_` prefix | [Naming](plugins/rust/skills/conventions/naming/SKILL.md) |

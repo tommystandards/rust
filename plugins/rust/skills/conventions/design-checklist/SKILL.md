@@ -48,10 +48,10 @@ pub(crate) enum RenameError {
 ## Structure
 
 - **Crates.** One package, or a workspace for a concrete reason (compile parallelism, isolating a heavy dependency, a second binary, publishing), split by subsystem. [Project layout](../project-layout/SKILL.md)
-- **Modules.** Each new module and what it owns, in one sentence. An area's model, port traits and use cases go under `domain`; each adapter module is named for what it adapts; a `shared` or `common` bucket is named for its concept. [Project layout](../project-layout/SKILL.md)
+- **Modules.** Describe each new module and its responsibility in one sentence. Identify the owner of each changed decision, the operations its callers use and where the modules live. [Modularization](../modularization/SKILL.md) and [project layout](../project-layout/SKILL.md)
 - **Visibility.** Which items are exported, private or `pub(crate)`. [Project layout](../project-layout/SKILL.md)
 - **Wiring.** What `main` reads (input, configuration, the clock) and which adapters it builds and passes in. [Project layout](../project-layout/SKILL.md)
-- **Names.** Each new type named for what it is, its module supplying the context; a category word such as `Record` or `Manager` gives a reason. [Naming](../naming/SKILL.md)
+- **Names.** Show each new type as callers use it and check the path against the naming rules. [Naming](../naming/SKILL.md)
 
 ## Domain types
 
@@ -79,7 +79,7 @@ pub(crate) enum RenameError {
 
 ## Tests and toolchain
 
-- **Tests.** The acceptance cases as things to observe, each with its tier: a unit test in the file it tests, or the integration binary in `tests/it` with a module per area; which need a real adapter or in-memory fake, and which the real storage engine. [Testing](../testing/SKILL.md); [persistence](../persistence/SKILL.md)
+- **Tests.** For each acceptance case, name the observable outcome, the test boundary and any real adapter, in-memory fake or storage engine it needs. [Testing](../testing/SKILL.md); [persistence](../persistence/SKILL.md)
 - **Toolchain.** Whether the change touches the edition, toolchain pin, `rust-version`, feature flags or the CI gate, and whether it needs `unsafe`, which crates forbid. [Toolchain](../toolchain/SKILL.md)
 
 ## Check
