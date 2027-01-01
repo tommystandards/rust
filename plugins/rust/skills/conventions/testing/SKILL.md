@@ -1,6 +1,8 @@
 ---
 name: testing
 description: Use when planning, placing, moving or reviewing Rust tests, deciding between unit and integration coverage, or organising tests.rs, tests/it, platform cases or shared fixtures.
+metadata:
+  covers-files: ["**/*.rs"]
 ---
 
 # Rust testing

@@ -1,6 +1,9 @@
 ---
 name: migrations
 description: Use when writing, changing or reviewing a Diesel migration, its up.sql, down.sql or metadata.toml, the embedded diesel_migrations migrator, or regenerating schema.rs.
+metadata:
+  covers-files: ["**/migrations/**", "**/schema.rs", "**/diesel.toml"]
+  covers-commands: ["diesel migration", "diesel print-schema"]
 ---
 
 # Diesel migrations

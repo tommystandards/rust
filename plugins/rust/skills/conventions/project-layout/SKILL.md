@@ -1,6 +1,8 @@
 ---
 name: project-layout
 description: Use when writing or reviewing Rust adapter wire or row types and conversions, adding, moving, renaming or removing files, modules or crates, changing pub or mod, platform code, traits for I/O, mocks or several types, clock or env access, or wiring.
+metadata:
+  covers-files: ["**/*.rs"]
 ---
 
 # Rust project layout

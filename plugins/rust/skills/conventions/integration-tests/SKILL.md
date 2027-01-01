@@ -1,6 +1,8 @@
 ---
 name: integration-tests
 description: Use when writing, changing or reviewing Rust integration tests under tests/, exercising a public crate API or compiled binary, or isolating files, processes and services in a Cargo test.
+metadata:
+  covers-files: ["**/tests/**/*.rs"]
 ---
 
 # Rust integration tests

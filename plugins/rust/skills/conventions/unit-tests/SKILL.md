@@ -1,6 +1,8 @@
 ---
 name: unit-tests
 description: "Use when writing, changing or reviewing a Rust unit test in src/, including a #[test] in mod tests or tests.rs, a module fixture, an in-memory fake or an assertion about a state change."
+metadata:
+  covers-files: ["**/src/**/*.rs"]
 ---
 
 # Rust unit tests

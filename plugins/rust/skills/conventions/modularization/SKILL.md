@@ -1,6 +1,8 @@
 ---
 name: modularization
 description: Use when adding, changing or reviewing a decision in a Rust module, designing or reviewing a modular monolith, dividing responsibilities, changing cross-module calls, sharing contracts or lifecycle logic or writing or reviewing Rust adapters.
+metadata:
+  covers-files: ["**/src/**/*.rs"]
 ---
 
 # Rust modularization
