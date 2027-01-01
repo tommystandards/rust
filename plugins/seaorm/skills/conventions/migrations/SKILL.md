@@ -1,6 +1,8 @@
 ---
 name: migrations
 description: Use when writing, changing or reviewing a sea-orm-migration migration, or code that applies migrations at startup.
+metadata:
+  covers-files: ["**/migration/**", "**/migration.rs"]
 ---
 
 # SeaORM migrations
