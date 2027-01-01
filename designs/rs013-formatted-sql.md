@@ -5,6 +5,7 @@
 | Status | Proposed 4 Dec 2026. The rule shipped in #37, so this page records it and waits for Tommy's acceptance |
 | Level | Brief: a checker rule and a convention change in a publisher |
 | Owner | Tommy |
+| Diagram | None: one check of one call, which the table in section 2 shows |
 | Changes | `check-rust-standards` RS013, `diesel:persistence`, the README rule table |
 | Links | [tommystandards/rust#37](https://github.com/tommystandards/rust/pull/37) |
 
