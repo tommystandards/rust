@@ -2,7 +2,7 @@
 name: code-style
 description: "Use when writing, changing or reviewing any Rust function, type, constant or other code, including small helpers, fixed choices, protocol messages, generics, dyn, formatting, comments, docs, #[allow] or rustc and Clippy lint settings."
 metadata:
-  covers-files: ["**/*.rs"]
+  covers-files: ["**/*.rs", "**/Cargo.toml", "**/clippy.toml", "**/.clippy.toml", "**/rustfmt.toml", "**/.rustfmt.toml"]
   loads-on: {write: src/export.rs}
   not-on: {write: src/export.py}
 ---

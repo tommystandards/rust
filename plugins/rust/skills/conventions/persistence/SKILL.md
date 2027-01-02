@@ -2,8 +2,8 @@
 name: persistence
 description: "Use when writing, changing or reviewing Rust code that reads or writes a database, whatever the library: transactions, error classification, schema setup and migrations, or storage tests."
 metadata:
-  covers-files: ["**/migrations/**/*.sql", "**/migrations/**/*.rs"]
-  covers-text: {"**/*.rs": ["diesel::", "rusqlite::", "sqlx::", "sea_orm::"]}
+  covers-files: ["**/sqlite.rs", "**/sqlite/**/*.rs", "**/postgres.rs", "**/postgres/**/*.rs", "**/db.rs", "**/db/**/*.rs", "**/database.rs", "**/database/**/*.rs", "**/storage.rs", "**/storage/**/*.rs", "**/persistence.rs", "**/persistence/**/*.rs", "**/repositories.rs", "**/repositories/**/*.rs", "**/migrations/**/*.sql", "**/migrations/**/*.rs", "**/migration/**/*.rs"]
+  covers-text: {"**/*.rs": ["diesel::", "rusqlite::", "sqlx::", "sea_orm", "postgres::", "mysql::", "tiberius::", "mongodb::", "redis::"]}
   loads-on: {write: src/orders.rs, text: "use diesel::prelude::*;"}
   not-on: {write: src/store.rs, text: "let a = 1;"}
 ---

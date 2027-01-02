@@ -2,7 +2,7 @@
 name: error-handling
 description: Use when writing or reviewing Rust that returns, handles or discards a Result or Option, uses ?, unwrap, expect, panic! or unreachable!, or defines an error type.
 metadata:
-  covers-files: ["**/*.rs"]
+  covers-files: ["**/*.rs", "**/Cargo.toml", "**/clippy.toml", "**/.clippy.toml"]
   loads-on: {write: src/export.rs}
   not-on: {write: src/export.py}
 ---

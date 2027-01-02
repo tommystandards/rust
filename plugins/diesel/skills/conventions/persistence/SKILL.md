@@ -2,6 +2,7 @@
 name: persistence
 description: "Use when writing, changing or reviewing Diesel code: a table! schema module, row struct, query, upsert, transaction, diesel::result::Error or SQLite connection."
 metadata:
+  covers-files: ["**/sqlite.rs", "**/sqlite/**/*.rs", "**/postgres.rs", "**/postgres/**/*.rs", "**/db.rs", "**/db/**/*.rs", "**/database.rs", "**/database/**/*.rs", "**/storage.rs", "**/storage/**/*.rs", "**/persistence.rs", "**/persistence/**/*.rs", "**/repositories.rs", "**/repositories/**/*.rs"]
   covers-text: {"**/*.rs": ["diesel::"]}
   loads-on: {write: src/orders.rs, text: "use diesel::prelude::*;"}
   not-on: {write: src/store.rs, text: "let a = 1;"}
