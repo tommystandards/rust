@@ -83,6 +83,6 @@ To decide whether a command may run, parse it into typed values and match on wha
 
 Check the lint table, that docs attach to the intended item and add more than its name, that fixed choices stay typed outside their wire or row representation and conversion, and that each `dyn` holds a mixed collection or erases a type at a boundary.
 
-Check that each option of another program is spelled in one adapter and that no caller passes it an argument as text. For a rule on which commands may run, test one it refuses, a harmless one that contains the same words and one the parser can't read.
+Check that, outside tests, each option of another program is spelled once, in its adapter, and that callers pass it text only through the named field for words written elsewhere. For a rule on which commands may run, test one it refuses, a harmless one that contains the same words and one the parser can't read.
 
 Trace each decision to its validated fields. Test each known outcome. Verify that missing, mistyped or unknown tags and correctly tagged messages with invalid structure cannot trigger success or its side effects. Include forms the decoder accepts, such as a positional array where the protocol requires an object. Where the protocol calls for passthrough, test that unrelated messages and unknown fields survive unchanged.
