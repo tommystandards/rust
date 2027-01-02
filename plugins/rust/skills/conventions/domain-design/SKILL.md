@@ -2,7 +2,9 @@
 name: domain-design
 description: Use when writing, changing or reviewing any Rust function, method, struct, enum or impl block, including small helpers, or deciding how to model a domain value or which type owns a behaviour.
 metadata:
-  always-on: true
+  covers-files: ["**/*.rs"]
+  loads-on: {write: src/export.rs}
+  not-on: {write: src/export.py}
 ---
 
 # Rust domain design

@@ -1,6 +1,10 @@
 ---
 name: code-excerpts
 description: Use when quoting Rust code in a review, explanation, chat reply or other written answer.
+metadata:
+  covers-moments: [report]
+  loads-on: {run: gh pr create --fill}
+  not-on: {run: git status}
 ---
 
 # Rust code excerpts

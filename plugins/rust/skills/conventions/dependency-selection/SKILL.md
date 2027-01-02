@@ -3,6 +3,8 @@ name: dependency-selection
 description: Use when choosing whether to take a crate and which one, adding one, using what a dependency already provides, or before writing or while reviewing general-purpose Rust, such as parsing or retries.
 metadata:
   covers-files: ["**/*.rs", "**/Cargo.toml"]
+  loads-on: {write: Cargo.toml}
+  not-on: {write: src/export.py}
 ---
 
 # Rust dependency selection

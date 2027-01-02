@@ -2,8 +2,10 @@
 name: migrations
 description: Use when writing, changing or reviewing an SQLx migration file, the embedded sqlx::migrate! migrator, or the query macros' .sqlx offline metadata.
 metadata:
-  covers-files: ["**/migrations/**", "**/.sqlx/**"]
-  covers-commands: ["cargo sqlx prepare"]
+  covers-files: ["**/migrations/**/*.sql", "**/.sqlx/**"]
+  covers-commands: ["cargo sqlx", "sqlx migrate"]
+  loads-on: {write: migrations/0001.sql}
+  not-on: {write: docs/migrations/README.md}
 ---
 
 # SQLx migrations

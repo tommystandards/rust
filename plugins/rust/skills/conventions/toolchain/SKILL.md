@@ -2,7 +2,10 @@
 name: toolchain
 description: Use when starting a Rust package, running or changing the fmt, Clippy and test gate, or editing or reviewing Cargo.toml profiles, features or edition, rust-toolchain.toml, Clippy or rustfmt configuration, or Rust CI.
 metadata:
-  covers-files: ["**/Cargo.toml", "**/rust-toolchain.toml", "**/clippy.toml", "**/rustfmt.toml"]
+  covers-files: ["**/Cargo.toml", "**/rust-toolchain.toml", "**/clippy.toml", "**/.clippy.toml", "**/rustfmt.toml", "**/.rustfmt.toml"]
+  covers-text: {".github/**/*.yml": ["cargo "], ".github/**/*.yaml": ["cargo "]}
+  loads-on: {write: Cargo.toml}
+  not-on: {write: src/export.rs}
 ---
 
 # Rust toolchain
