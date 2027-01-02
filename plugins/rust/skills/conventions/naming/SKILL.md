@@ -2,7 +2,9 @@
 name: naming
 description: Use when naming, renaming or reviewing a Rust type, function, method, module, field or variable, or when allowing new values for a Rust type or putting an unchanged type to a new use.
 metadata:
-  always-on: true
+  covers-files: ["**/*.rs"]
+  loads-on: {write: src/export.rs}
+  not-on: {write: src/export.py}
 ---
 
 # Rust naming

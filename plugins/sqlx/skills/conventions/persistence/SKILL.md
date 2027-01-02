@@ -1,6 +1,10 @@
 ---
 name: persistence
 description: "Use when writing, changing or reviewing SQLx code: a pool, query or query_as call, row struct, transaction, sqlx::Error or SQLite connection."
+metadata:
+  covers-text: {"**/*.rs": ["sqlx::"]}
+  loads-on: {write: src/orders.rs, text: "sqlx::query(\"SELECT 1\")"}
+  not-on: {write: src/store.rs, text: "let a = 1;"}
 ---
 
 # SQLx persistence

@@ -1,6 +1,10 @@
 ---
 name: design-checklist
 description: Use when writing or reviewing the design of a Rust change, to check that it decides crates, modules, domain types, ports, errors, dependencies and tests before any code.
+metadata:
+  covers-new-files: ["designs/**/*.md"]
+  loads-on: {create: designs/export.md}
+  not-on: {create: docs/export/README.md}
 ---
 
 # Rust design checklist

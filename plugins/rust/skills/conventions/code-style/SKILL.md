@@ -2,7 +2,9 @@
 name: code-style
 description: "Use when writing, changing or reviewing any Rust function, type, constant or other code, including small helpers, fixed choices, protocol messages, generics, dyn, formatting, comments, docs, #[allow] or rustc and Clippy lint settings."
 metadata:
-  always-on: true
+  covers-files: ["**/*.rs"]
+  loads-on: {write: src/export.rs}
+  not-on: {write: src/export.py}
 ---
 
 # Rust style

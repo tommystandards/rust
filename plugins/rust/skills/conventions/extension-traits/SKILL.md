@@ -3,6 +3,8 @@ name: extension-traits
 description: Use when writing or reviewing a Rust helper or free function whose first parameter is a foreign type such as &str, &Path, &Row or DateTime, or adding a method to a type the crate doesn't own.
 metadata:
   covers-files: ["**/*.rs"]
+  loads-on: {write: src/export.rs}
+  not-on: {write: src/export.py}
 ---
 
 # Rust extension traits

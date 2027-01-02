@@ -1,6 +1,10 @@
 ---
 name: persistence
 description: "Use when writing, changing or reviewing SeaORM code: an entity, ActiveModel insert or update, upsert, transaction, DbErr or connection."
+metadata:
+  covers-text: {"**/*.rs": ["sea_orm::"]}
+  loads-on: {write: src/orders.rs, text: "use sea_orm::entity::prelude::*;"}
+  not-on: {write: src/store.rs, text: "let a = 1;"}
 ---
 
 # SeaORM persistence

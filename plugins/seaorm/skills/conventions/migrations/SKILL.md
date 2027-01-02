@@ -2,7 +2,9 @@
 name: migrations
 description: Use when writing, changing or reviewing a sea-orm-migration migration, or code that applies migrations at startup.
 metadata:
-  covers-files: ["**/migration/**", "**/migration.rs"]
+  covers-files: ["**/migration/**/*.rs", "**/migration/**/*.toml", "**/migration.rs"]
+  loads-on: {write: migration/src/m0001_orders.rs}
+  not-on: {write: docs/migration/README.md}
 ---
 
 # SeaORM migrations

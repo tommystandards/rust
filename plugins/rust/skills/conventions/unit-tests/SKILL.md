@@ -2,7 +2,9 @@
 name: unit-tests
 description: "Use when writing, changing or reviewing a Rust unit test in src/, including a #[test] in mod tests or tests.rs, a module fixture, an in-memory fake or an assertion about a state change."
 metadata:
-  covers-files: ["**/src/**/*.rs"]
+  covers-text: {"**/*.rs": ["#[test]", "#[cfg(test)]", "#[tokio::test]", "#[rstest]"]}
+  loads-on: {write: src/export.rs, text: "#[test]"}
+  not-on: {write: src/export.rs, text: "let a = 1;"}
 ---
 
 # Rust unit tests

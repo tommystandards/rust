@@ -2,8 +2,10 @@
 name: migrations
 description: Use when writing, changing or reviewing a Diesel migration, its up.sql, down.sql or metadata.toml, the embedded diesel_migrations migrator, or regenerating schema.rs.
 metadata:
-  covers-files: ["**/migrations/**", "**/schema.rs", "**/diesel.toml"]
+  covers-files: ["**/migrations/**/*.sql", "**/migrations/**/*.toml", "**/schema.rs", "**/diesel.toml"]
   covers-commands: ["diesel migration", "diesel print-schema"]
+  loads-on: {write: migrations/0001/up.sql}
+  not-on: {write: docs/migrations/README.md}
 ---
 
 # Diesel migrations
