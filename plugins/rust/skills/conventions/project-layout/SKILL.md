@@ -52,7 +52,8 @@ crates/
 - Make items private by default, `pub(crate)` for sharing inside the crate and `pub` only for exported API, with rustc `unreachable_pub = "warn"`.
 - In an application, give each item one path and re-export nothing. A library may `pub use` its API at the crate root and re-export dependency types its API exposes (RS001). Import by name, with a glob only for `use super::*` in test modules (`wildcard_imports`).
 - Make `main`, or one `run` it calls, the composition root: it reads input, configuration and values such as the current time, constructs the adapters, and passes the values and the adapters to the domain, adapters by reference or generic parameter, without a dependency-injection container.
-- Adapters own their wire and row types, and the [command lines](../code-style/SKILL.md#command-lines) of the programs they start or whose commands they read. They convert wire and row types into domain types with `TryFrom` or `From` at the edge; wire types carry the serde derives, domain types none (RS007).
+- Give each program the crate starts, or whose commands it reads, one adapter that owns its [command line](../code-style/SKILL.md#command-lines).
+- Adapters own their wire and row types and convert them into domain types with `TryFrom` or `From` at the edge; wire types carry the serde derives, domain types none (RS007).
 
 [Modularization](../modularization/SKILL.md) covers which module owns a decision and how other modules use it. [Testing](../testing/SKILL.md) owns test layout, including tests for one platform.
 
