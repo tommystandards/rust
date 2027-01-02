@@ -1,6 +1,8 @@
 ---
 name: persistence
 description: "Use when writing, changing or reviewing Rust code that reads or writes a database, whatever the library: transactions, error classification, schema setup and migrations, or storage tests."
+metadata:
+  covers-files: ["**/sqlite.rs", "**/sqlite/**/*.rs", "**/db.rs", "**/db/**/*.rs", "**/database.rs", "**/database/**/*.rs", "**/storage.rs", "**/storage/**/*.rs", "**/store.rs", "**/store/**/*.rs", "**/persistence/**/*.rs", "**/repositories/**/*.rs", "**/migrations/**/*.sql", "**/migrations/**/*.rs"]
 ---
 
 # Persistence
