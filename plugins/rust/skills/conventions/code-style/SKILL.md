@@ -13,7 +13,7 @@ Owns Rust formatting, idioms, comments, documentation and lint policy.
 
 - Clippy runs `all` and `pedantic` at warn, allowing `must_use_candidate`, `missing_errors_doc`, `missing_panics_doc`, `similar_names` and `too_many_lines`; warnings fail CI (`cargo clippy -- -D warnings`). `check-rust-standards` checks the lint table turns on `all` and `pedantic` (RS104); review checks the allowed lints.
 - In a library, document every exported item with a one-line summary, plus `# Errors` and `# Panics` where not obvious, under `missing_docs = "warn"` (RS104). In an application, add item docs where needed. Make each doc say more than the name. Use `//!` at the top of a file or inside an inline module for the enclosing crate or module. `///` documents the following item.
-- Represent a fixed choice with a type a dependency provides, such as `http::Method`, or an enum. Keep its string spelling in the wire or row representation and the conversion to or from it. Use a `const` for a single fixed value whose meaning the literal doesn't show.
+- Represent a fixed choice with a type a dependency provides, such as `http::Method`, or an enum. Keep its string spelling in the wire or row representation, which includes another program's [command line](#command-lines), and the conversion to or from it. Use a `const` for a single fixed value whose meaning the literal doesn't show.
 - Accept a capability through generics (`impl Trait`, `<T: Trait>`), and `dyn Trait` only for a mixed collection or to erase a type at a boundary. Share behaviour through small traits with default methods.
 
 ```rust
@@ -54,8 +54,35 @@ match Reply::deserialize(response)? {
 }
 ```
 
+## Command lines
+
+Outside tests, give another program its arguments only through its [adapter](../project-layout/SKILL.md), which offers a method, struct or enum variant for each operation and takes typed values. Spell each subcommand and option once, in that adapter, for all code that writes or reads the program's arguments. Pass on words a person or another program wrote through one named field, and give callers no other way to add an argument as text.
+
+```rust
+// git.rs
+pub(crate) enum Query {
+    Head,
+    IsAncestor { older: Commit, newer: Commit },
+}
+
+impl Query {
+    fn arguments(&self) -> Vec<&str> {
+        match self {
+            Self::Head => vec!["rev-parse", "HEAD"],
+            Self::IsAncestor { older, newer } => {
+                vec!["merge-base", "--is-ancestor", older.as_str(), newer.as_str()]
+            }
+        }
+    }
+}
+```
+
+To decide whether a command may run, parse it into typed values and match on what it would do, not on patterns in its text. Say what happens to a command the parser can't read.
+
 ## Check
 
 Check the lint table, that docs attach to the intended item and add more than its name, that fixed choices stay typed outside their wire or row representation and conversion, and that each `dyn` holds a mixed collection or erases a type at a boundary.
+
+Check that, outside tests, each subcommand and option of another program is spelled once, in its adapter, and that callers pass it text only through the named field for words written elsewhere. For a rule on which commands may run, test one it refuses, a harmless one that contains the same words and one the parser can't read.
 
 Trace each decision to its validated fields. Test each known outcome. Verify that missing, mistyped or unknown tags and correctly tagged messages with invalid structure cannot trigger success or its side effects. Include forms the decoder accepts, such as a positional array where the protocol requires an object. Where the protocol calls for passthrough, test that unrelated messages and unknown fields survive unchanged.

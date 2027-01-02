@@ -69,7 +69,7 @@ pub(crate) enum RenameError {
 ## Boundaries
 
 - **Ports.** Each port trait with the external boundary or several real implementations it stands for; whether any exists only to be mocked; which values (such as the current time) are read at the entry point and passed in. [Project layout](../project-layout/SKILL.md)
-- **Wire and row types.** For each adapter, the wire or row types it owns and how they convert to domain types at the edge; whether any domain type derives serde traits. [Project layout](../project-layout/SKILL.md); [dependency selection](../dependency-selection/SKILL.md)
+- **Wire and row types.** For each adapter, the wire or row types it owns and how they convert to domain types at the edge; whether any domain type derives serde traits. For each program it starts or whose commands it reads, the typed operations. [Project layout](../project-layout/SKILL.md); [command lines](../code-style/SKILL.md#command-lines); [dependency selection](../dependency-selection/SKILL.md)
 - **Storage.** When storing data: the selected persistence plugin, the operation owning each transaction, how storage failures map to not found, conflict and unavailable, the migration that applies, and how an entity is restored. [Persistence](../persistence/SKILL.md); [domain design](../domain-design/SKILL.md#entities)
 
 ## Errors

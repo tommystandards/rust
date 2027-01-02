@@ -45,13 +45,14 @@ crates/
 
 - Keep one package: logic in `lib.rs`, a thin `main.rs` (RS002: only imports, module declarations, `main` and `run`). Split into a workspace only for a concrete reason (compile parallelism, isolating a heavy dependency, a second binary, publishing), by subsystem, not by layer.
 - Put workspace crates flat in `crates/<crate-name>/`, each folder named exactly as its crate; only published crates take the project prefix (RS107).
-- Give a crate with I/O boundaries a `domain` module whose areas hold their model, port traits (`ports.rs`) and use cases (`service.rs`). Make adapters top-level modules named for what they adapt (`cli`, `sqlite`, `terminal`), not `application` or `infrastructure`. Group a pure library by concept. RS007 checks `domain` names no other top-level module, no I/O module or crate, no clock and no `print!` family; RS008 checks the module names.
+- Give a crate with I/O boundaries a `domain` module whose areas hold their model, port traits (`ports.rs`) and use cases (`service.rs`). Make adapters top-level modules named for what they adapt (`cli`, `sqlite`, `terminal`, `git`), not `application` or `infrastructure`. Group a pure library by concept. RS007 checks `domain` names no other top-level module, no I/O module or crate, no clock and no `print!` family; RS008 checks the module names.
 - Add a port trait only for an external boundary (storage, terminal, network) or several real implementations, not just to mock.
 - Put shared domain vocabulary in a domain module named for its concept (`domain::id`), not a `shared` or `common` bucket (RS008).
 - Group related modules under the concept they share and omit the parent name from child filenames. Use `gates/items/ownership.rs` and `gates/items/completion.rs` when both govern items. Keep a single concept such as `rate_limit.rs` together. Write a module with children as `foo.rs` plus `foo/` (Clippy `mod_module_files`).
 - Make items private by default, `pub(crate)` for sharing inside the crate and `pub` only for exported API, with rustc `unreachable_pub = "warn"`.
 - In an application, give each item one path and re-export nothing. A library may `pub use` its API at the crate root and re-export dependency types its API exposes (RS001). Import by name, with a glob only for `use super::*` in test modules (`wildcard_imports`).
 - Make `main`, or one `run` it calls, the composition root: it reads input, configuration and values such as the current time, constructs the adapters, and passes the values and the adapters to the domain, adapters by reference or generic parameter, without a dependency-injection container.
+- Give each program the crate starts, or whose commands it reads, one adapter that owns its [command line](../code-style/SKILL.md#command-lines).
 - Adapters own their wire and row types and convert them into domain types with `TryFrom` or `From` at the edge; wire types carry the serde derives, domain types none (RS007).
 
 [Modularization](../modularization/SKILL.md) covers which module owns a decision and how other modules use it. [Testing](../testing/SKILL.md) owns test layout, including tests for one platform.
